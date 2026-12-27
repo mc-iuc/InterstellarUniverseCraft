@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "interstellar-universe-craft:niobium_ingot" }
+  ],
+  "result": {
+    "item": "interstellar-universe-craft:niobium_nugget",
+    "count": 9
+  }
+}

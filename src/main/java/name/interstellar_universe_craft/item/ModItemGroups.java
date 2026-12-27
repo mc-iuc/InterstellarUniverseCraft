@@ -2,8 +2,11 @@ package name.interstellar_universe_craft.item;
 
 import name.interstellar_universe_craft.InterstellarUniverseCraft;
 import name.interstellar_universe_craft.block.ModBlocks;
+import name.interstellar_universe_craft.enchantment.ModEnchantments;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.block.MagmaBlock;
+import net.minecraft.enchantment.EnchantmentLevelEntry;
+import net.minecraft.item.EnchantedBookItem;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
@@ -16,6 +19,8 @@ import javax.naming.NamingEnumeration;
 public class ModItemGroups {
     public static final String GROUPS_TAB_ELEMENT = "itemgroup.element";
     public static final String GROUPS_TAB_INTEGRATION = "itemgroup.integration";
+    public static final String GROUPS_TAB_ENCHANTMENT = "itemgroup.enchantment";
+    public static final String GROUPS_TAB_MISC = "itemgroup.misc";
     public static final ItemGroup ELEMENT = Registry.register(Registries.ITEM_GROUP,
             new Identifier(InterstellarUniverseCraft.MOD_ID,"element"),
             FabricItemGroup.builder().displayName(Text.translatable(GROUPS_TAB_ELEMENT))
@@ -36,19 +41,12 @@ public class ModItemGroups {
                         entries.add(ModBlocks.ALUMINIUM_ORE);
                         entries.add(ModBlocks.DEEPSLATE_ALUMINIUM_ORE);
 
+                        entries.add(ModItems.NIOBIUM_INGOT);
+                        entries.add(ModItems.NIOBIUM_NUGGET);
+                        entries.add(ModItems.RAW_NIOBIUM);
+
                         entries.add(ModItems.RAW_SILICON);
                         entries.add(ModItems.CARBON_SILICON_MIXTURE);
-
-                        entries.add(ModItems.LAMP_BULB);
-                        entries.add(ModBlocks.LAMP);
-
-                        entries.add(ModBlocks.STAR_GAZING_TABLE);
-                        entries.add(ModBlocks.STAR_STORAGE_TABLE);
-
-                        entries.add(ModItems.DUST_OF_LEAF);
-                        entries.add(ModItems.DAZZLING_STAR);
-                        entries.add(ModItems.PHANTOM_STAR);
-                        entries.add(ModItems.STAR_ENERGY_JAR);
                     }).build());
     public static final ItemGroup INTEGRATION = Registry.register(Registries.ITEM_GROUP,
             new Identifier(InterstellarUniverseCraft.MOD_ID,"integration"),
@@ -59,9 +57,78 @@ public class ModItemGroups {
                         entries.add(ModItems.INTEGRATED_CARD_GEMINI);
                         entries.add(ModItems.INTEGRATED_CARD_SERPENT);
                         entries.add(ModItems.INTEGRATED_CARD_SCORPIO);
-
+                        entries.add(ModItems.INTEGRATED_CARD_CORONA_AUSTRALIS);
                         entries.add(ModItems.HOOK_BLADE_WHALE_LANDING);
-                        entries.add(ModItems.TRIPLE_CLAW_KNIFE_BLAZING_DOG);
+
+                        //锍镀匿葬
+                        entries.add(ModItems.INTEGRATOR_SULFUR_BOW);
+                    }).build());
+    public static final ItemGroup ENCHANTMENT = Registry.register(Registries.ITEM_GROUP,
+            new Identifier(InterstellarUniverseCraft.MOD_ID,"enchantment"),
+            FabricItemGroup.builder().displayName(Text.translatable(GROUPS_TAB_ENCHANTMENT))
+                    .icon(() -> EnchantedBookItem.forEnchantment(
+                            new EnchantmentLevelEntry(ModEnchantments.STAR_REFORM_BEAM_CONVERGENCE, 3)))
+                    .entries((displayContext, entries) -> {
+                        // 附魔书「星改·光束聚合」I/II/III（原版附魔书 + 存储附魔 NBT，铁砧可应用到锍曲弓）
+                        entries.add(EnchantedBookItem.forEnchantment(
+                                new EnchantmentLevelEntry(ModEnchantments.STAR_REFORM_BEAM_CONVERGENCE, 1)));
+                        entries.add(EnchantedBookItem.forEnchantment(
+                                new EnchantmentLevelEntry(ModEnchantments.STAR_REFORM_BEAM_CONVERGENCE, 2)));
+                        entries.add(EnchantedBookItem.forEnchantment(
+                                new EnchantmentLevelEntry(ModEnchantments.STAR_REFORM_BEAM_CONVERGENCE, 3)));
+                        // 附魔书「星芒」系列 28 个 × I/II/III
+                        for (net.minecraft.enchantment.Enchantment enchantment
+                                : name.interstellar_universe_craft.enchantment.StarRadianceEnchantments.all()) {
+                            for (int level = 1; level <= 3; level++) {
+                                entries.add(EnchantedBookItem.forEnchantment(
+                                        new EnchantmentLevelEntry(enchantment, level)));
+                            }
+                        }
+                    }).build());
+    public static final ItemGroup MISC = Registry.register(Registries.ITEM_GROUP,
+            new Identifier(InterstellarUniverseCraft.MOD_ID,"misc"),
+            FabricItemGroup.builder().displayName(Text.translatable(GROUPS_TAB_MISC))
+                    .icon(()-> new ItemStack(ModItems.MISC))
+                    .entries((displayContext, entries) -> {
+                        // 元素相关 / 货币 / 星能
+                        entries.add(ModItems.DUST_OF_LEAF);
+                        entries.add(ModItems.DAZZLING_STAR);
+                        entries.add(ModItems.STAR_ENERGY_JAR);
+
+                        // 元素应用
+                        entries.add(ModItems.LAMP_BULB);
+                        entries.add(ModItems.MINERAL_DETECTOR);
+                        entries.add(ModBlocks.LAMP);
+                        entries.add(ModBlocks.STAR_GAZING_TABLE);
+                        entries.add(ModBlocks.STAR_STORAGE_TABLE);
+
+                        //锍镀匿葬
+                        entries.add(ModItems.SULFUR_BOW_BLUEPRINT);
+                        entries.add(ModItems.MANIFEST_STAR_METAL);
+                        entries.add(ModItems.STARCLUSTER_STONE);
+                        entries.add(ModItems.EARTH_PHASE_DUST_CRYSTAL);
+                        entries.add(ModItems.METAL_COIN);
+                        entries.add(ModItems.ELASTIC_ALLOY);
+                        entries.add(ModItems.SPRING);
+                        entries.add(ModItems.METAL_DUST);
+                        entries.add(ModItems.ENERGY_CORE_MODULE);
+                        entries.add(ModItems.ENERGY_STORAGE_BATTERY);
+                        // 锍金之冕：残缺 / 普通 / 传奇三种品质（创造模式直接展示）
+                        for (SulfurMetalCrownItem.Quality quality : SulfurMetalCrownItem.Quality.values()) {
+                            entries.add(SulfurMetalCrownItem.createStack(quality,
+                                    net.minecraft.util.math.random.Random.create(1000L + quality.id())));
+                        }
+                        entries.add(ModItems.SUNKEN_EARTH_HEAVY_METAL);
+                        entries.add(ModItems.POTENT_ENERGY_POTION_EXCITATION_A);
+                        entries.add(ModItems.POTENT_ENERGY_POTION_EXCITATION_B);
+                        entries.add(ModItems.POTENT_ENERGY_POTION_EXCITATION_C);
+                        entries.add(ModItems.POTENT_ENERGY_POTION_BREAKTHROUGH_A);
+                        entries.add(ModItems.POTENT_ENERGY_POTION_BREAKTHROUGH_B);
+                        entries.add(ModItems.POTENT_ENERGY_POTION_BREAKTHROUGH_C);
+                        entries.add(ModItems.POTENT_ENERGY_POTION_SUSTAINED_A);
+                        entries.add(ModItems.POTENT_ENERGY_POTION_SUSTAINED_B);
+                        entries.add(ModItems.POTENT_ENERGY_POTION_SUSTAINED_C);
+                        entries.add(ModItems.SULFUR_METAL_STAR);
                     }).build());
 
 

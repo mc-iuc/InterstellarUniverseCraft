@@ -16,14 +16,9 @@ repositories {
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
-
 	maven {
-		name = 'GeckoLib'
-		url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
-		content {
-			includeGroupByRegex("software\\.bernie.*")
-			includeGroup("com.eliotlash.mclib")
-		}
+		name = "Modrinth"
+		url = "https://api.modrinth.com/maven"
 	}
 }
 
@@ -39,9 +34,12 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-	modImplementation("software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}")
-	implementation("com.eliotlash.mclib:mclib:20")
-	
+
+	// Trinkets（饰品栏库）+ 其前置 Cardinal Components API（用于集成卡槽）
+	modImplementation "maven.modrinth:trinkets:3.8.1"
+	// CCA 5.4.0 的 Modrinth 发布是含嵌套 jar 的整包，dev 编译期不暴露嵌套类，
+	// 故从整包中拆出所需模块放到 libs/ 作为本地依赖
+	modImplementation files("libs/cardinal-components-base-5.4.0.jar", "libs/cardinal-components-entity-5.4.0.jar")
 }
 
 processResources {

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "interstellar-universe-craft:raw_tungsten"
+  },
+  "result": "interstellar-universe-craft:tungsten_ingot",
+  "experience": 1.0,
+  "cookingtime": 300
+}

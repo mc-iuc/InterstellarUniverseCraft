@@ -1,0 +1,6 @@
+{
+  "icon": "interstellar-universe-craft:gui/slots/card",
+  "order": 0,
+  "drop_rule": "keep",
+  "validator_predicates": ["trinkets:tag"]
+}

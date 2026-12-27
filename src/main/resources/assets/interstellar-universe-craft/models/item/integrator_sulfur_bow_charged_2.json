@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "interstellar-universe-craft:item/integrator_sulfur_bow_charged_2"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "interstellar-universe-craft:item/potent_energy_potion_excitation_c"
+  }
+}

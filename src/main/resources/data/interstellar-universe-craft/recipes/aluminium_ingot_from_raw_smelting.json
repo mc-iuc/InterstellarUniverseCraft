@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "interstellar-universe-craft:raw_aluminium"
+  },
+  "result": "interstellar-universe-craft:aluminium_ingot",
+  "experience": 0.35,
+  "cookingtime": 150
+}

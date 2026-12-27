@@ -1,0 +1,64 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "interstellar-universe-craft:item/integrator_sulfur_bow"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "pulling": 1
+      },
+      "model": "interstellar-universe-craft:item/integrator_sulfur_bow_pulling_0"
+    },
+    {
+      "predicate": {
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "interstellar-universe-craft:item/integrator_sulfur_bow_pulling_1"
+    },
+    {
+      "predicate": {
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "interstellar-universe-craft:item/integrator_sulfur_bow_pulling_2"
+    },
+    {
+      "predicate": {
+        "interstellar-universe-craft:g_charge": 0.01
+      },
+      "model": "interstellar-universe-craft:item/integrator_sulfur_bow_pulling_0"
+    },
+    {
+      "predicate": {
+        "interstellar-universe-craft:g_charge": 0.45
+      },
+      "model": "interstellar-universe-craft:item/integrator_sulfur_bow_pulling_1"
+    },
+    {
+      "predicate": {
+        "interstellar-universe-craft:g_charge": 0.85
+      },
+      "model": "interstellar-universe-craft:item/integrator_sulfur_bow_pulling_2"
+    },
+    {
+      "predicate": {
+        "interstellar-universe-craft:charged_shots": 0.25
+      },
+      "model": "interstellar-universe-craft:item/integrator_sulfur_bow_charged_1"
+    },
+    {
+      "predicate": {
+        "interstellar-universe-craft:charged_shots": 0.5
+      },
+      "model": "interstellar-universe-craft:item/integrator_sulfur_bow_charged_2"
+    },
+    {
+      "predicate": {
+        "interstellar-universe-craft:charged_shots": 0.75
+      },
+      "model": "interstellar-universe-craft:item/integrator_sulfur_bow_charged_3"
+    }
+  ]
+}

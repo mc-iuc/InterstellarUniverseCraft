@@ -40,23 +40,29 @@ public class ModItemModelGenerator extends FabricModelProvider {
         itemModelGenerator.register(ModItems.ALUMINIUM_NUGGET,Models.GENERATED);
         itemModelGenerator.register(ModItems.RAW_ALUMINIUM,Models.GENERATED);
 
+        itemModelGenerator.register(ModItems.NIOBIUM_INGOT,Models.GENERATED);
+        itemModelGenerator.register(ModItems.NIOBIUM_NUGGET,Models.GENERATED);
+        itemModelGenerator.register(ModItems.RAW_NIOBIUM,Models.GENERATED);
+
         itemModelGenerator.register(ModItems.RAW_SILICON,Models.GENERATED);
         itemModelGenerator.register(ModItems.CARBON_SILICON_MIXTURE,Models.GENERATED);
 
         itemModelGenerator.register(ModItems.LAMP_BULB,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MINERAL_DETECTOR,Models.GENERATED);
 
         itemModelGenerator.register(ModItems.ELEMENT,Models.GENERATED);
         itemModelGenerator.register(ModItems.INTEGRATION,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MISC,Models.GENERATED);
 
         itemModelGenerator.register(ModItems.DUST_OF_LEAF,Models.GENERATED);
         itemModelGenerator.register(ModItems.DAZZLING_STAR,Models.GENERATED);
-        itemModelGenerator.register(ModItems.PHANTOM_STAR,Models.GENERATED);
         itemModelGenerator.register(ModItems.STAR_ENERGY_JAR,Models.GENERATED);
 
         itemModelGenerator.register(ModItems.INTEGRATED_CARD_CARINA,Models.GENERATED);
         itemModelGenerator.register(ModItems.INTEGRATED_CARD_SCORPIO,Models.GENERATED);
         itemModelGenerator.register(ModItems.INTEGRATED_CARD_SERPENT,Models.GENERATED);
         itemModelGenerator.register(ModItems.INTEGRATED_CARD_GEMINI,Models.GENERATED);
+        itemModelGenerator.register(ModItems.INTEGRATED_CARD_CORONA_AUSTRALIS,Models.GENERATED);
 
         itemModelGenerator.register(ModBlocks.TUNGSTEN_BLOCK.asItem(),registerItemBlock(ModBlocks.TUNGSTEN_BLOCK));
         itemModelGenerator.register(ModBlocks.TUNGSTEN_ORE.asItem(),registerItemBlock(ModBlocks.TUNGSTEN_ORE));
@@ -67,6 +73,31 @@ public class ModItemModelGenerator extends FabricModelProvider {
         itemModelGenerator.register(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.asItem(),registerItemBlock(ModBlocks.DEEPSLATE_ALUMINIUM_ORE));
 
         itemModelGenerator.register(ModBlocks.LAMP.asItem(),registerItemBlock(ModBlocks.LAMP));
+
+        //锍镀匿葬
+        // 锍曲弓是 BowItem，模型由 resources 手写（含拉弓动画），不在 datagen 生成，避免重复冲突
+        itemModelGenerator.register(ModItems.SULFUR_BOW_BLUEPRINT,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MANIFEST_STAR_METAL,Models.GENERATED);
+        itemModelGenerator.register(ModItems.STARCLUSTER_STONE,Models.GENERATED);
+        itemModelGenerator.register(ModItems.EARTH_PHASE_DUST_CRYSTAL,Models.GENERATED);
+        itemModelGenerator.register(ModItems.METAL_COIN,Models.GENERATED);
+        itemModelGenerator.register(ModItems.ELASTIC_ALLOY,Models.GENERATED);
+        itemModelGenerator.register(ModItems.SPRING,Models.GENERATED);
+        itemModelGenerator.register(ModItems.METAL_DUST,Models.GENERATED);
+        itemModelGenerator.register(ModItems.ENERGY_CORE_MODULE,Models.GENERATED);
+        itemModelGenerator.register(ModItems.ENERGY_STORAGE_BATTERY,Models.GENERATED);
+        itemModelGenerator.register(ModItems.SULFUR_METAL_CROWN,Models.GENERATED);
+        itemModelGenerator.register(ModItems.SUNKEN_EARTH_HEAVY_METAL,Models.GENERATED);
+        itemModelGenerator.register(ModItems.POTENT_ENERGY_POTION_EXCITATION_A,Models.GENERATED);
+        itemModelGenerator.register(ModItems.POTENT_ENERGY_POTION_EXCITATION_B,Models.GENERATED);
+        itemModelGenerator.register(ModItems.POTENT_ENERGY_POTION_EXCITATION_C,Models.GENERATED);
+        itemModelGenerator.register(ModItems.POTENT_ENERGY_POTION_BREAKTHROUGH_A,Models.GENERATED);
+        itemModelGenerator.register(ModItems.POTENT_ENERGY_POTION_BREAKTHROUGH_B,Models.GENERATED);
+        itemModelGenerator.register(ModItems.POTENT_ENERGY_POTION_BREAKTHROUGH_C,Models.GENERATED);
+        itemModelGenerator.register(ModItems.POTENT_ENERGY_POTION_SUSTAINED_A,Models.GENERATED);
+        itemModelGenerator.register(ModItems.POTENT_ENERGY_POTION_SUSTAINED_B,Models.GENERATED);
+        itemModelGenerator.register(ModItems.POTENT_ENERGY_POTION_SUSTAINED_C,Models.GENERATED);
+        itemModelGenerator.register(ModItems.SULFUR_METAL_STAR,Models.GENERATED);
     }
     private static Model registerItemBlock(Block block, TextureKey... requiredTextureKeys) {
         String name = ModelIds.getBlockModelId(block).getPath();

@@ -3,7 +3,19 @@
 	"package": "name.interstellar_universe_craft.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-      "InterstellarUniverseCraftMixin"
+		"InterstellarUniverseCraftMixin",
+      "MetalDamageMixin",
+      "SulfurMetalCrownDamageMixin",
+      "DamageSourcesMixin",
+      "ItemStackEnchantmentMixin",
+      "EnchantmentHelperMixin"
+	],
+	"client": [
+      "StarEnergyHudMixin",
+      "ClientPlayerEntityMixin",
+      "StatusEffectNameMixin",
+      "DrawContextCooldownMixin",
+      "SulfurBowCrosshairMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

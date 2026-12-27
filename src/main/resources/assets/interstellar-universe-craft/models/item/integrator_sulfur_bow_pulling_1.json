@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow_pulling_1",
+  "textures": {
+    "layer0": "interstellar-universe-craft:item/integrator_sulfur_bow_pulling_1"
+  }
+}
