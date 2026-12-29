@@ -85,6 +85,8 @@ public class InterstellarUniverseCraftClient implements ClientModInitializer {
     public void onInitializeClient() {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.STAR_STORAGE_TABLE, RenderLayer.getTranslucent());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.STAR_GAZING_TABLE, RenderLayer.getTranslucent());
+        // 仪式输入台使用 cutout 渲染层（贴图透明像素镂空）
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.RITUAL_INPUT_TABLE, RenderLayer.getCutout());
 
         // 注册自定义箭矢渲染器
         EntityRendererRegistry.register(ModEntities.SULFUR_ARROW, SulfurArrowRenderer::new);
