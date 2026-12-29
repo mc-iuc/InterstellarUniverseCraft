@@ -35,11 +35,25 @@ public class ModBlocks {
     //其他
     public static final Block LAMP = registerBlock("lamp",
             new Block(FabricBlockSettings.copyOf(Blocks.GLASS).sounds(BlockSoundGroup.GLASS).ticksRandomly().strength(0.3f, 0.3f).sounds(BlockSoundGroup.GLASS).nonOpaque().requiresTool().luminance(state -> 15)));
-    //gui
+    //gui（带方块实体的能量方块：右键打开独立 GUI）
     public static final Block STAR_STORAGE_TABLE = registerBlock("star_storage_table",
-            new Block(FabricBlockSettings.copyOf(Blocks.STONE).sounds(BlockSoundGroup.STONE)));
+            new StarStorageTableBlock(FabricBlockSettings.copyOf(Blocks.STONE).sounds(BlockSoundGroup.STONE)));
     public static final Block STAR_GAZING_TABLE = registerBlock("star_gazing_table",
-            new Block(FabricBlockSettings.copyOf(Blocks.STONE).sounds(BlockSoundGroup.STONE)));
+            new StarGazingTableBlock(FabricBlockSettings.copyOf(Blocks.STONE).sounds(BlockSoundGroup.STONE)));
+    //卷轴修补台与能量管道
+    public static final Block SCROLL_REPAIR_TABLE = registerBlock("scroll_repair_table",
+            new ScrollRepairTableBlock(FabricBlockSettings.copyOf(Blocks.STONE).sounds(BlockSoundGroup.WOOD).strength(3.5f)));
+    public static final Block ENERGY_PIPE = registerBlock("energy_pipe",
+            new EnergyPipeBlock(FabricBlockSettings.copyOf(Blocks.IRON_BLOCK).sounds(BlockSoundGroup.METAL).strength(2.0f)));
+    //仪式方块（普通 Block，无交互 / 无 GUI / 无多方块逻辑）
+    public static final Block RITUAL_PEDESTAL = registerBlock("ritual_pedestal",
+            new Block(FabricBlockSettings.copyOf(Blocks.STONE)));
+    public static final Block PRISM = registerBlock("prism",
+            new Block(FabricBlockSettings.copyOf(Blocks.STONE)));
+    public static final Block RITUAL_DISPLAY_TABLE = registerBlock("ritual_display_table",
+            new Block(FabricBlockSettings.copyOf(Blocks.STONE)));
+    public static final Block RITUAL_INPUT_TABLE = registerBlock("ritual_input_table",
+            new Block(FabricBlockSettings.copyOf(Blocks.STONE)));
     //以下为配置
     private static Block registerBlock(String name,Block block){
         registerBlockItem(name,block);

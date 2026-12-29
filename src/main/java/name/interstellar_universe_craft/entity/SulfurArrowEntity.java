@@ -8,6 +8,7 @@ import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
@@ -16,13 +17,14 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
+
 /**
  * 锍曲弓射出的射线（能量弹）。
  * 继承 PersistentProjectileEntity，完全自定义行为：
  * - 无重力直线飞行
  * - 飞行时生成 END_ROD 拖尾粒子
  * - 击中实体：施加[元素-金] + 固定伤害，然后消失
- * - 击中方块：直接消失（不插地）
+ * - 击中方块：直接消失（不插地），并在命中点产生小范围粒子溅射（纯视觉，不影响附近实体）
  * - 禁止拾取
  *
  * 伤害固定不衰减：发射时记录目标伤害，每 tick 把 damage 字段设为 目标伤害/当前速度，
@@ -92,6 +94,8 @@ public class SulfurArrowEntity extends PersistentProjectileEntity {
     @Override
     public void tick() {
         super.tick();
+        // 已命中并移除（例如击中方块）：本刻不再生成拖尾/命中粒子
+        if (isRemoved()) return;
         int layers = dataTracker.get(METAL_LAYERS);
 
         // 聚合光束：每刻恢复发射初速度，抵消原版箭矢的 0.99 逐刻减速（及水中阻力）
@@ -219,11 +223,24 @@ public class SulfurArrowEntity extends PersistentProjectileEntity {
         discard();
     }
 
-    /** 击中方块：直接消失，不插地 */
+    /** 击中方块：在命中点产生小范围粒子溅射（纯视觉），然后直接消失（不插地） */
     @Override
     protected void onBlockHit(BlockHitResult blockHitResult) {
-        super.onBlockHit(blockHitResult);
+        if (getWorld() instanceof ServerWorld serverWorld) {
+            splash(serverWorld, blockHitResult.getPos());
+        }
         discard();
+    }
+
+    /**
+     * 击中方块的小范围溅射：仅从命中点向外迸散 END_ROD / 金色尘埃粒子（纯视觉效果），
+     * 不对附近实体造成伤害或施加 [元素-金]，也不影响方块。
+     */
+    private void splash(ServerWorld world, Vec3d center) {
+        world.spawnParticles(ParticleTypes.END_ROD, center.x, center.y, center.z,
+                10, 0.3, 0.3, 0.3, 0.08);
+        world.spawnParticles(GOLD_DUST, center.x, center.y, center.z,
+                8, 0.35, 0.35, 0.35, 0.12);
     }
 
     /** 禁止拾取 */

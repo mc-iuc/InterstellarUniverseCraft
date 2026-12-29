@@ -2,6 +2,7 @@ package name.interstellar_universe_craft;
 
 //import name.interstellar_universe_craft.recipe.ModRecipes;
 import name.interstellar_universe_craft.block.ModBlocks;
+import name.interstellar_universe_craft.block.entity.ModBlockEntities;
 import name.interstellar_universe_craft.effect.ModEffects;
 import name.interstellar_universe_craft.element.ElementPanelNetworking;
 import name.interstellar_universe_craft.enchantment.ModEnchantments;
@@ -10,6 +11,8 @@ import name.interstellar_universe_craft.integration.IntegrationNetworking;
 import name.interstellar_universe_craft.integration.ModIntegrators;
 import name.interstellar_universe_craft.item.ModItemGroups;
 import name.interstellar_universe_craft.item.ModItems;
+import name.interstellar_universe_craft.particle.ModParticles;
+import name.interstellar_universe_craft.screen.ModScreenHandlers;
 import name.interstellar_universe_craft.villager.ModVillagers;
 import net.fabricmc.api.ModInitializer;
 
@@ -33,10 +36,13 @@ public class InterstellarUniverseCraft implements ModInitializer {
 		ModItemGroups.registerModItemGroup();
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
+		ModBlockEntities.registerBlockEntities();
+		ModScreenHandlers.registerScreenHandlers();
 		ModVillagers.registerVillagers();
 		ModVillagers.registerTrades();
 		ModEffects.registerEffects();
 		ModEnchantments.registerEnchantments();
+		ModParticles.registerParticles();
 		ModEntities.registerModEntities();
 		ModIntegrators.registerIntegrators();
 		IntegrationNetworking.registerServerReceiver();

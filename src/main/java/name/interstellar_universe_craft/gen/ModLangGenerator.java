@@ -54,6 +54,27 @@ public class ModLangGenerator extends FabricLanguageProvider {
 
         translationBuilder.add(ModBlocks.STAR_GAZING_TABLE,"Star Gazing Table");
         translationBuilder.add(ModBlocks.STAR_STORAGE_TABLE,"Star Storage Table");
+        translationBuilder.add(ModBlocks.SCROLL_REPAIR_TABLE,"Scroll Repair Table");
+        translationBuilder.add(ModBlocks.ENERGY_PIPE,"Energy Pipe");
+        translationBuilder.add(ModBlocks.RITUAL_PEDESTAL,"Ritual Pedestal");
+        translationBuilder.add(ModBlocks.PRISM,"Prism");
+        translationBuilder.add(ModBlocks.RITUAL_DISPLAY_TABLE,"Ritual Display Table");
+        translationBuilder.add(ModBlocks.RITUAL_INPUT_TABLE,"Ritual Input Table");
+
+        translationBuilder.add("container.interstellar-universe-craft.star_gazing_table","Star Gazing Table");
+        translationBuilder.add("container.interstellar-universe-craft.star_storage_table","Star Storage Table");
+        translationBuilder.add("container.interstellar-universe-craft.scroll_repair_table","Scroll Repair Table");
+        translationBuilder.add("gui.interstellar-universe-craft.gazing.buffer","Starlight: %s / %s");
+        translationBuilder.add("gui.interstellar-universe-craft.gazing.night","Collecting at night (1/s)");
+        translationBuilder.add("gui.interstellar-universe-craft.gazing.day","Stopped during day");
+        translationBuilder.add("gui.interstellar-universe-craft.storage.stored","Stored Starlight: %s / %s");
+        translationBuilder.add("gui.interstellar-universe-craft.repair.progress","Repair progress: %s%%");
+        translationBuilder.add("gui.interstellar-universe-craft.repair.idle","Insert a Damaged Sulfur Bow Blueprint to start");
+        translationBuilder.add("gui.interstellar-universe-craft.repair.working","Repairing (20 Starlight/s)");
+        translationBuilder.add("gui.interstellar-universe-craft.repair.no_energy","Not enough Starlight: connect a charged Star Storage Table or Star Gazing Table");
+        translationBuilder.add("jei.interstellar-universe-craft.category.scroll_repair","Scroll Repair Table");
+        translationBuilder.add("jei.interstellar-universe-craft.scroll_repair.starlight","Requires %s Starlight");
+        translationBuilder.add("jei.interstellar-universe-craft.scroll_repair.time","Time: %s seconds");
 
         translationBuilder.add(ModItems.DAZZLING_STAR,"Dazzling Star");
         translationBuilder.add(ModItems.STAR_ENERGY_JAR,"Star Energy Jar");
@@ -147,7 +168,9 @@ public class ModLangGenerator extends FabricLanguageProvider {
         //锍镀匿葬
         translationBuilder.add(ModItems.INTEGRATOR_SULFUR_BOW,"Integrator: Sulfur Curved Bow");
         translationBuilder.add(ModItems.SULFUR_BOW_BLUEPRINT,"Sulfur Bow Blueprint");
+        translationBuilder.add(ModItems.DAMAGED_SULFUR_BOW_BLUEPRINT,"Damaged Sulfur Bow Blueprint");
         translationBuilder.add(ModItems.MANIFEST_STAR_METAL,"Manifest Star: Metal");
+        translationBuilder.add(ModItems.MANIFEST_STAR_CARRIER,"Manifest Star Carrier");
         translationBuilder.add(ModItems.STARCLUSTER_STONE,"Starcluster Stone");
         translationBuilder.add(ModItems.EARTH_PHASE_DUST_CRYSTAL,"Earth-Phase Dust Crystal");
         translationBuilder.add(ModItems.METAL_COIN,"Metal Coin");

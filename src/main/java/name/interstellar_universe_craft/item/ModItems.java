@@ -102,9 +102,15 @@ public class ModItems {
     // 锍曲弓之方
     public static final Item SULFUR_BOW_BLUEPRINT = registerItem("sulfur_bow_blueprint",
             new Item(new FabricItemSettings()));
+    // 残缺的锍曲弓之方
+    public static final Item DAMAGED_SULFUR_BOW_BLUEPRINT = registerItem("damaged_sulfur_bow_blueprint",
+            new Item(new FabricItemSettings()));
     // 显星体-金
     public static final Item MANIFEST_STAR_METAL = registerItem("manifest_star_metal",
             new Item(new FabricItemSettings()));
+    // 显星体载体
+    public static final Item MANIFEST_STAR_CARRIER = registerItem("manifest_star_carrier",
+            new Item(new FabricItemSettings().maxCount(1)));
     // 聚星石
     public static final Item STARCLUSTER_STONE = registerItem("starcluster_stone",
             new Item(new FabricItemSettings()));

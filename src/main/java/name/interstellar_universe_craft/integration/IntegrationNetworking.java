@@ -3,6 +3,7 @@ package name.interstellar_universe_craft.integration;
 import dev.emi.trinkets.api.TrinketsApi;
 import name.interstellar_universe_craft.InterstellarUniverseCraft;
 import name.interstellar_universe_craft.energy.StarEnergy;
+import name.interstellar_universe_craft.item.IntegrationCardItem;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
@@ -67,10 +68,11 @@ public final class IntegrationNetworking {
         player.getItemCooldownManager().set(entry.card(), cooldown);
     }
 
-    /** 玩家是否在 Trinkets 饰品槽中装备了指定集成卡（客户端/服务端通用） */
+    /** 玩家是否在 Trinkets 的 integration/card 槽中装备了指定集成卡（其他槽位不生效） */
     public static boolean hasCardEquipped(LivingEntity player, Item card) {
         return TrinketsApi.getTrinketComponent(player)
-                .map(component -> component.isEquipped(stack -> stack.isOf(card)))
+                .map(component -> component.getEquipped(stack -> stack.isOf(card)).stream()
+                        .anyMatch(pair -> IntegrationCardItem.isIntegrationCardSlot(pair.getLeft())))
                 .orElse(false);
     }
 }

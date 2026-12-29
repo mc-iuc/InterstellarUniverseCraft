@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ALA"
+  ],
+  "key": {
+    "A": {
+      "item": "interstellar-universe-craft:aluminium_ingot"
+    },
+    "L": {
+      "item": "interstellar-universe-craft:metal_dust"
+    }
+  },
+  "result": {
+    "item": "interstellar-universe-craft:energy_pipe",
+    "count": 4
+  }
+}

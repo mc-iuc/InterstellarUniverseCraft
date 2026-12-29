@@ -16,6 +16,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 /**
@@ -65,7 +66,8 @@ public class SulfurBowItem extends BowItem {
             return TypedActionResult.consume(stack);
         }
 
-        // 普通模式：直接进入蓄力（不需要箭矢），由 onStoppedUsing 处理发射
+        // 普通模式：STE < 10 时不能开始右键蓄力；满足后直接进入蓄力（不需要箭矢），由 onStoppedUsing 处理发射
+        if (StarEnergy.get() < SulfurBowState.NORMAL_COST) return TypedActionResult.fail(stack);
         player.setCurrentHand(hand);
         return TypedActionResult.consume(stack);
     }
@@ -106,8 +108,9 @@ public class SulfurBowItem extends BowItem {
         if (chargeLevel >= 1) {
             speed *= SulfurArrowEntity.CONVERGENCE_SPEED_FACTOR;
         }
-        // 原版弓字节码: setVelocity(shooter, pitch, yaw, 0.0F, speed, 1.0F)
-        arrow.setVelocity(player, player.getPitch(), player.getYaw(), 0.0f, speed, 1.0f);
+        // 方向严格跟随玩家准心（pitch/yaw），不继承玩家自身的移动/跳跃速度，避免跳起时射线向下偏
+        Vec3d dir = player.getRotationVec(1.0f);
+        arrow.setVelocity(dir.x, dir.y, dir.z, speed, 0.0f);
         // 固定伤害：箭矢每刻按速度反算 damage 字段，抵消原版「伤害=速度×damage」的衰减
         double damage;
         int layers;

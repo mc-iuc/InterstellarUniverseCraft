@@ -2,8 +2,16 @@ package name.interstellar_universe_craft;
 
 import name.interstellar_universe_craft.block.ModBlocks;
 import name.interstellar_universe_craft.client.ElementPanelHud;
+import name.interstellar_universe_craft.client.screen.ScrollRepairTableScreen;
+import name.interstellar_universe_craft.client.screen.StarGazingTableScreen;
+import name.interstellar_universe_craft.client.screen.StarStorageTableScreen;
+import name.interstellar_universe_craft.screen.ModScreenHandlers;
 import name.interstellar_universe_craft.client.IntegrationRangePreview;
+import name.interstellar_universe_craft.client.particle.StarGazingDispersingParticle;
+import name.interstellar_universe_craft.client.particle.StarGazingStarlightParticle;
+import name.interstellar_universe_craft.client.particle.StarStorageStarlightParticle;
 import name.interstellar_universe_craft.effect.ModEffects;
+import name.interstellar_universe_craft.particle.ModParticles;
 import name.interstellar_universe_craft.enchantment.ModEnchantments;
 import name.interstellar_universe_craft.enchantment.StarRadianceEnchantments;
 import name.interstellar_universe_craft.energy.StarEnergy;
@@ -23,7 +31,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.screenhandler.v1.ScreenRegistry;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
@@ -87,6 +97,16 @@ public class InterstellarUniverseCraftClient implements ClientModInitializer {
 
         // 元素参数面板（K 键开关的 HUD）
         ElementPanelHud.register();
+
+        // 观星台 / 储星台 / 卷轴修补台 独立 GUI
+        ScreenRegistry.register(ModScreenHandlers.STAR_GAZING_TABLE, StarGazingTableScreen::new);
+        ScreenRegistry.register(ModScreenHandlers.STAR_STORAGE_TABLE, StarStorageTableScreen::new);
+        ScreenRegistry.register(ModScreenHandlers.SCROLL_REPAIR_TABLE, ScrollRepairTableScreen::new);
+
+        // 观星台夜间星辉粒子 / 白天发散粒子 / 储星台环绕橙色粒子
+        ParticleFactoryRegistry.getInstance().register(ModParticles.STAR_GAZING_STARLIGHT, StarGazingStarlightParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.STAR_GAZING_DISPERSING, StarGazingDispersingParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.STAR_STORAGE_STARLIGHT, StarStorageStarlightParticle.Factory::new);
 
         // 本模组附魔书 tooltip 备注：星改 → 作用于[锍曲弓]；星芒 → 作用于[集成器]
         ItemTooltipCallback.EVENT.register((stack, context, lines) -> {

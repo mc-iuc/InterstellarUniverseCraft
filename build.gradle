@@ -20,6 +20,11 @@ repositories {
 		name = "Modrinth"
 		url = "https://api.modrinth.com/maven"
 	}
+	maven {
+		// JEI 可选联动：仅编译期 API
+		name = "BlameJared"
+		url = "https://maven.blamejared.com"
+	}
 }
 
 fabricApi {
@@ -40,6 +45,14 @@ dependencies {
 	// CCA 5.4.0 的 Modrinth 发布是含嵌套 jar 的整包，dev 编译期不暴露嵌套类，
 	// 故从整包中拆出所需模块放到 libs/ 作为本地依赖
 	modImplementation files("libs/cardinal-components-base-5.4.0.jar", "libs/cardinal-components-entity-5.4.0.jar")
+
+	// JEI 可选联动：仅编译期引入 JEI（1.20.4 Fabric），不打包、不作为前置；运行期由玩家自行安装 JEI
+	// 说明：JEI 的 common-api 发布包为 Mojang 映射，Yarn 工程无法直接编译；
+	// 这里以 modCompileOnly 引入同版本的 Fabric 完整包，仅用于编译期提供已重映射的 mezz.jei.api 类
+	modCompileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}") {
+		// 排除未重映射的传递依赖（common-api 等为 Mojang 映射，会与 Yarn 冲突）
+		transitive = false
+	}
 }
 
 processResources {
