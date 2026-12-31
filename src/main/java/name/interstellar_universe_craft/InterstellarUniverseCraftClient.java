@@ -7,6 +7,7 @@ import name.interstellar_universe_craft.client.screen.StarGazingTableScreen;
 import name.interstellar_universe_craft.client.screen.StarStorageTableScreen;
 import name.interstellar_universe_craft.screen.ModScreenHandlers;
 import name.interstellar_universe_craft.client.IntegrationRangePreview;
+import name.interstellar_universe_craft.block.entity.ModBlockEntities;
 import name.interstellar_universe_craft.client.particle.StarGazingDispersingParticle;
 import name.interstellar_universe_craft.client.particle.StarGazingStarlightParticle;
 import name.interstellar_universe_craft.client.particle.StarStorageStarlightParticle;
@@ -18,6 +19,7 @@ import name.interstellar_universe_craft.energy.StarEnergy;
 import name.interstellar_universe_craft.entity.ModEntities;
 import name.interstellar_universe_craft.entity.client.MetalDomainRenderer;
 import name.interstellar_universe_craft.entity.client.SulfurArrowRenderer;
+import name.interstellar_universe_craft.client.render.RitualInputTableRenderer;
 import name.interstellar_universe_craft.integration.IntegrationChargeState;
 import name.interstellar_universe_craft.integration.IntegrationCooldown;
 import name.interstellar_universe_craft.integration.IntegrationNetworking;
@@ -32,6 +34,7 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.screenhandler.v1.ScreenRegistry;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
@@ -87,11 +90,15 @@ public class InterstellarUniverseCraftClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.STAR_GAZING_TABLE, RenderLayer.getTranslucent());
         // 仪式输入台使用 cutout 渲染层（贴图透明像素镂空）
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.RITUAL_INPUT_TABLE, RenderLayer.getCutout());
+        // 棱镜使用 cutout 渲染层（贴图透明像素镂空）
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PRISM, RenderLayer.getCutout());
 
         // 注册自定义箭矢渲染器
         EntityRendererRegistry.register(ModEntities.SULFUR_ARROW, SulfurArrowRenderer::new);
         // 注册锍金爆领域法阵渲染器
         EntityRendererRegistry.register(ModEntities.METAL_DOMAIN, MetalDomainRenderer::new);
+        // 仪式输入台展示物品渲染器
+        BlockEntityRendererRegistry.register(ModBlockEntities.RITUAL_INPUT_TABLE, RitualInputTableRenderer::new);
 
         KeyBindingHelper.registerKeyBinding(CHARGE_STE);
         KeyBindingHelper.registerKeyBinding(INTEGRATION_RELEASE);

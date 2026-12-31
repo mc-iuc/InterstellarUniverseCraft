@@ -44,7 +44,7 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add(ModItems.INTEGRATION,"Integration");
         translationBuilder.add(ModItems.MISC,"Miscellaneous");
 
-        translationBuilder.add(ModItems.DUST_OF_LEAF,"Dust Of Leaf");
+        translationBuilder.add(ModItems.DUST_OF_LEAF,"Leaf Dust");
 
         translationBuilder.add(ModItems.INTEGRATED_CARD_CARINA,"Integrated Card Carina");
         translationBuilder.add(ModItems.INTEGRATED_CARD_SCORPIO,"Integrated Card Scorpio");
@@ -58,7 +58,6 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.ENERGY_PIPE,"Energy Pipe");
         translationBuilder.add(ModBlocks.RITUAL_PEDESTAL,"Ritual Pedestal");
         translationBuilder.add(ModBlocks.PRISM,"Prism");
-        translationBuilder.add(ModBlocks.RITUAL_DISPLAY_TABLE,"Ritual Display Table");
         translationBuilder.add(ModBlocks.RITUAL_INPUT_TABLE,"Ritual Input Table");
 
         translationBuilder.add("container.interstellar-universe-craft.star_gazing_table","Star Gazing Table");
@@ -169,7 +168,14 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add(ModItems.INTEGRATOR_SULFUR_BOW,"Integrator: Sulfur Curved Bow");
         translationBuilder.add(ModItems.SULFUR_BOW_BLUEPRINT,"Sulfur Bow Blueprint");
         translationBuilder.add(ModItems.DAMAGED_SULFUR_BOW_BLUEPRINT,"Damaged Sulfur Bow Blueprint");
+        translationBuilder.add(ModItems.MANIFEST_STAR_POISON,"Manifest Star: Poison");
+        translationBuilder.add(ModItems.MANIFEST_STAR_ICE,"Manifest Star: Ice");
+        translationBuilder.add(ModItems.MANIFEST_STAR_RAY,"Manifest Star: Ray");
+        translationBuilder.add(ModItems.MANIFEST_STAR_ELECTRICITY,"Manifest Star: Electricity");
+        translationBuilder.add(ModItems.MANIFEST_STAR_STONE,"Manifest Star: Stone");
         translationBuilder.add(ModItems.MANIFEST_STAR_METAL,"Manifest Star: Metal");
+        translationBuilder.add(ModItems.MANIFEST_STAR_FOREST,"Manifest Star: Forest");
+        translationBuilder.add(ModItems.MANIFEST_STAR_LEAF,"Manifest Star: Leaf");
         translationBuilder.add(ModItems.MANIFEST_STAR_CARRIER,"Manifest Star Carrier");
         translationBuilder.add(ModItems.STARCLUSTER_STONE,"Starcluster Stone");
         translationBuilder.add(ModItems.EARTH_PHASE_DUST_CRYSTAL,"Earth-Phase Dust Crystal");

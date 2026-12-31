@@ -29,10 +29,7 @@ public class ModItemModelGenerator extends FabricModelProvider {
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.LAMP);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.SCROLL_REPAIR_TABLE);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.RITUAL_PEDESTAL);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.PRISM);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.RITUAL_DISPLAY_TABLE);
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.RITUAL_INPUT_TABLE);
-        // 能量管道为细管多面模型（multipart 自动连接），blockstate / 模型 / 物品模型均手写在 resources 中，不经 datagen 生成
+        // 能量管道、棱镜（prism）、仪式输入台（ritual_input_table）的 blockstate / 模型 / 物品模型均手写在 resources 中，不经 datagen 生成
     }
 
     @Override
@@ -81,15 +78,19 @@ public class ModItemModelGenerator extends FabricModelProvider {
         itemModelGenerator.register(ModBlocks.LAMP.asItem(),registerItemBlock(ModBlocks.LAMP));
         itemModelGenerator.register(ModBlocks.SCROLL_REPAIR_TABLE.asItem(),registerItemBlock(ModBlocks.SCROLL_REPAIR_TABLE));
         itemModelGenerator.register(ModBlocks.RITUAL_PEDESTAL.asItem(),registerItemBlock(ModBlocks.RITUAL_PEDESTAL));
-        itemModelGenerator.register(ModBlocks.PRISM.asItem(),registerItemBlock(ModBlocks.PRISM));
-        itemModelGenerator.register(ModBlocks.RITUAL_DISPLAY_TABLE.asItem(),registerItemBlock(ModBlocks.RITUAL_DISPLAY_TABLE));
-        itemModelGenerator.register(ModBlocks.RITUAL_INPUT_TABLE.asItem(),registerItemBlock(ModBlocks.RITUAL_INPUT_TABLE));
 
         //锍镀匿葬
         // 锍曲弓是 BowItem，模型由 resources 手写（含拉弓动画），不在 datagen 生成，避免重复冲突
         itemModelGenerator.register(ModItems.SULFUR_BOW_BLUEPRINT,Models.GENERATED);
         itemModelGenerator.register(ModItems.DAMAGED_SULFUR_BOW_BLUEPRINT,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MANIFEST_STAR_POISON,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MANIFEST_STAR_ICE,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MANIFEST_STAR_RAY,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MANIFEST_STAR_ELECTRICITY,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MANIFEST_STAR_STONE,Models.GENERATED);
         itemModelGenerator.register(ModItems.MANIFEST_STAR_METAL,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MANIFEST_STAR_FOREST,Models.GENERATED);
+        itemModelGenerator.register(ModItems.MANIFEST_STAR_LEAF,Models.GENERATED);
         itemModelGenerator.register(ModItems.MANIFEST_STAR_CARRIER,Models.GENERATED);
         itemModelGenerator.register(ModItems.STARCLUSTER_STONE,Models.GENERATED);
         itemModelGenerator.register(ModItems.EARTH_PHASE_DUST_CRYSTAL,Models.GENERATED);

@@ -56,6 +56,9 @@ dependencies {
 }
 
 processResources {
+	// src/main/resources 与 src/main/generated 可能有同名资源，保留前者、不报重复
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
 	inputs.property "version", project.version
 
 	filesMatching("fabric.mod.json") {

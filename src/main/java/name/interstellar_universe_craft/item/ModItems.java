@@ -105,9 +105,24 @@ public class ModItems {
     // 残缺的锍曲弓之方
     public static final Item DAMAGED_SULFUR_BOW_BLUEPRINT = registerItem("damaged_sulfur_bow_blueprint",
             new Item(new FabricItemSettings()));
+    // 显星体-属性（8 种，对应 8 个细分元素）
+    public static final Item MANIFEST_STAR_POISON = registerItem("manifest_star_poison",
+            new ManifestStarItem(new FabricItemSettings()));
+    public static final Item MANIFEST_STAR_ICE = registerItem("manifest_star_ice",
+            new ManifestStarItem(new FabricItemSettings()));
+    public static final Item MANIFEST_STAR_RAY = registerItem("manifest_star_ray",
+            new ManifestStarItem(new FabricItemSettings()));
+    public static final Item MANIFEST_STAR_ELECTRICITY = registerItem("manifest_star_electricity",
+            new ManifestStarItem(new FabricItemSettings()));
+    public static final Item MANIFEST_STAR_STONE = registerItem("manifest_star_stone",
+            new ManifestStarItem(new FabricItemSettings()));
     // 显星体-金
     public static final Item MANIFEST_STAR_METAL = registerItem("manifest_star_metal",
-            new Item(new FabricItemSettings()));
+            new ManifestStarItem(new FabricItemSettings()));
+    public static final Item MANIFEST_STAR_FOREST = registerItem("manifest_star_forest",
+            new ManifestStarItem(new FabricItemSettings()));
+    public static final Item MANIFEST_STAR_LEAF = registerItem("manifest_star_leaf",
+            new ManifestStarItem(new FabricItemSettings()));
     // 显星体载体
     public static final Item MANIFEST_STAR_CARRIER = registerItem("manifest_star_carrier",
             new Item(new FabricItemSettings().maxCount(1)));

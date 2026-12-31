@@ -24,6 +24,11 @@ public class ModBlockEntities {
             new Identifier(InterstellarUniverseCraft.MOD_ID, "scroll_repair_table"),
             FabricBlockEntityTypeBuilder.create(ScrollRepairTableBlockEntity::new, ModBlocks.SCROLL_REPAIR_TABLE).build());
 
+    public static final BlockEntityType<RitualInputTableBlockEntity> RITUAL_INPUT_TABLE = Registry.register(
+            Registries.BLOCK_ENTITY_TYPE,
+            new Identifier(InterstellarUniverseCraft.MOD_ID, "ritual_input_table"),
+            FabricBlockEntityTypeBuilder.create(RitualInputTableBlockEntity::new, ModBlocks.RITUAL_INPUT_TABLE).build());
+
     public static void registerBlockEntities() {
         InterstellarUniverseCraft.LOGGER.info("Registering block entities for " + InterstellarUniverseCraft.MOD_ID);
     }

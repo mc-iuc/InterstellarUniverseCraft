@@ -105,13 +105,19 @@ public class ModItemGroups {
                         entries.add(ModBlocks.ENERGY_PIPE);
                         entries.add(ModBlocks.RITUAL_PEDESTAL);
                         entries.add(ModBlocks.PRISM);
-                        entries.add(ModBlocks.RITUAL_DISPLAY_TABLE);
                         entries.add(ModBlocks.RITUAL_INPUT_TABLE);
 
                         //锍镀匿葬
                         entries.add(ModItems.SULFUR_BOW_BLUEPRINT);
                         entries.add(ModItems.DAMAGED_SULFUR_BOW_BLUEPRINT);
+                        entries.add(ModItems.MANIFEST_STAR_POISON);
+                        entries.add(ModItems.MANIFEST_STAR_ICE);
+                        entries.add(ModItems.MANIFEST_STAR_RAY);
+                        entries.add(ModItems.MANIFEST_STAR_ELECTRICITY);
+                        entries.add(ModItems.MANIFEST_STAR_STONE);
                         entries.add(ModItems.MANIFEST_STAR_METAL);
+                        entries.add(ModItems.MANIFEST_STAR_FOREST);
+                        entries.add(ModItems.MANIFEST_STAR_LEAF);
                         entries.add(ModItems.MANIFEST_STAR_CARRIER);
                         entries.add(ModItems.STARCLUSTER_STONE);
                         entries.add(ModItems.EARTH_PHASE_DUST_CRYSTAL);

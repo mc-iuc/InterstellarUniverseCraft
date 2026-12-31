@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "interstellar-universe-craft:block/ritual_input_table"
-  }
-}

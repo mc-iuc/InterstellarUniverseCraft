@@ -40,6 +40,13 @@
 | 50 | `potent_energy_potion_sustained_c.png` | 16×16 | 强能药剂·持续型 C | 2026-12-23 | 青蓝药液 + 右上角 C 角标；**待定占位，左上角 3 像素黑点** |
 | 54 | `damaged_sulfur_bow_blueprint.png` | 16×16 | 残缺的锍曲弓之方 | 2026-12-27 | 沿用锍曲弓之方蓝底弓形蓝图 + 右下角缺口表示「残缺」；**待定占位，左上角 3 像素黑点** |
 | 55 | `manifest_star_carrier.png` | 16×16 | 显星体载体 | 2026-12-29 | 金盖玻璃载体 + 中央星辉（紫底星芯 + 光点），无待定黑点 |
+| 62 | `manifest_star_poison.png` | 16×16 | 显星体-毒 | 2026-12-30 | 沿用显星体-金星形，按毒属性 #8FBF3F 配色，无待定黑点 |
+| 63 | `manifest_star_ice.png` | 16×16 | 显星体-冰 | 2026-12-30 | 冰属性 #7FD8FF 配色，无待定黑点 |
+| 64 | `manifest_star_ray.png` | 16×16 | 显星体-光 | 2026-12-30 | 光属性 #FFF2A8 配色，无待定黑点 |
+| 65 | `manifest_star_electricity.png` | 16×16 | 显星体-电 | 2026-12-30 | 电属性 #C78CFF 配色，无待定黑点 |
+| 66 | `manifest_star_stone.png` | 16×16 | 显星体-石 | 2026-12-30 | 石属性 #B8A898 配色，无待定黑点 |
+| 67 | `manifest_star_forest.png` | 16×16 | 显星体-林 | 2026-12-30 | 林属性 #3FAE5A 配色，无待定黑点 |
+| 68 | `manifest_star_leaf.png` | 16×16 | 显星体-叶 | 2026-12-30 | 叶属性 #9BE06A 配色，无待定黑点 |
 
 ### 锍曲弓蓄力 / 充能阶段贴图（6 张，2026-12-21 新增）— `textures/item/`
 
@@ -53,7 +60,7 @@
 | 28 | `integrator_sulfur_bow_charged_3.png` | 32×32 | 锍曲弓 · 充能剩余 3 发 | 2026-12-21 | 右侧 3 颗能量珠全亮 |
 | 22 | `integrated_card_corona_australis.png` | 32×32 | 集成卡-南冕 | 2026-12-21 | 紫底金边 + 南冕星弧 |
 
-## 三、方块贴图（11 张）— `textures/block/`
+## 三、方块贴图（10 张）— `textures/block/`
 
 | 序号 | 文件名 | 尺寸 | 对应方块 | 日期 | 说明 / 状态 |
 | --- | --- | --- | --- | --- | --- |
@@ -66,16 +73,16 @@
 | 56 | `energy_pipe.png` | 16×16 | 能量管道 `energy_pipe` | 2026-12-27 | 细管表皮：暗金属边框 + 中央青蓝星辉光斑（金属管壁 + 星辉风格），无待定黑点（2026-12-27 重画完成） |
 | 57 | `ritual_pedestal.png` | 16×16 | 仪式基座 `ritual_pedestal` | 2026-12-29 | 深灰石质 + 金色边框与八芒星纹，无待定黑点 |
 | 58 | `prism.png` | 16×16 | 棱镜 `prism` | 2026-12-29 | 紫蓝水晶多面体菱形切面 + 斜向高光，无待定黑点 |
-| 59 | `ritual_display_table.png` | 16×16 | 仪式陈列台 `ritual_display_table` | 2026-12-29 | 深紫布纹 + 金边 + 中央金色星纹，无待定黑点 |
 | 60 | `ritual_input_table.png` | 16×16 | 仪式输入台 `ritual_input_table` | 2026-12-29 | 暗紫金属框 + 石质台面 + 金色内框 + 中央青蓝发光输入槽，无待定黑点 |
 
-## 四、实体贴图（3 张）— `textures/entity/`
+## 四、实体贴图（4 张）— `textures/entity/`
 
 | 序号 | 路径 | 尺寸 | 对应项 | 日期 | 说明 / 状态 |
 | --- | --- | --- | --- | --- | --- |
 | 34 | `projectiles/sulfur_arrow.png` | 16×16 | 弹射物 `sulfur_arrow`（射线） | 2026-12-20 | 金色发光能量球，无待定黑点 |
 | 35 | `villager/profession/stargazer.png` | 64×64 | 观星者职业 `stargazer` | 2026-12-21 | 由 `star_hunter.png` 重新映射为紫罗兰/靛蓝配色 + 金色星纹，无待定黑点 |
 | 40 | `metal_domain.png` | 256×256 | 领域实体 `metal_domain`（锍金爆领域法阵） | 2026-12-22 | 深橙金外圈双环 + 虚线环 + 八角星连线 + 12 符文点 + 中心日轮，透明底无待定黑点 |
+| 61 | `ritual_input_table_glow.png` | 32×32 | 仪式输入台展示物品光晕（`RitualInputTableRenderer`） | 2026-12-30 | 白色径向渐变柔光（顶点色染淡紫蓝、低透明度呼吸），无待定黑点 |
 
 ## 五、GUI 贴图（10 张）— `textures/gui/`
 

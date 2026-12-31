@@ -4,15 +4,26 @@ import name.interstellar_universe_craft.InterstellarUniverseCraft;
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.ExperienceDroppingBlock;
+import net.minecraft.block.ShapeContext;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.state.StateManager;
+import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.intprovider.UniformIntProvider;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.world.BlockView;
+
+import java.util.Map;
 
 public class ModBlocks {
 
@@ -48,12 +59,41 @@ public class ModBlocks {
     //仪式方块（普通 Block，无交互 / 无 GUI / 无多方块逻辑）
     public static final Block RITUAL_PEDESTAL = registerBlock("ritual_pedestal",
             new Block(FabricBlockSettings.copyOf(Blocks.STONE)));
+    private static final Map<Direction, VoxelShape> PRISM_SHAPES = Map.of(
+            Direction.NORTH, Block.createCuboidShape(4, 0, 5, 11, 16, 12),
+            Direction.EAST, Block.createCuboidShape(4, 0, 4, 11, 16, 11),
+            Direction.SOUTH, Block.createCuboidShape(5, 0, 4, 12, 16, 11),
+            Direction.WEST, Block.createCuboidShape(5, 0, 5, 12, 16, 12));
     public static final Block PRISM = registerBlock("prism",
-            new Block(FabricBlockSettings.copyOf(Blocks.STONE)));
-    public static final Block RITUAL_DISPLAY_TABLE = registerBlock("ritual_display_table",
-            new Block(FabricBlockSettings.copyOf(Blocks.STONE)));
+            new Block(FabricBlockSettings.copyOf(Blocks.STONE)) {
+                @Override
+                protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+                    builder.add(Properties.HORIZONTAL_FACING);
+                }
+
+                @Override
+                public BlockState getPlacementState(ItemPlacementContext ctx) {
+                    return this.getDefaultState()
+                            .with(Properties.HORIZONTAL_FACING, ctx.getHorizontalPlayerFacing().getOpposite());
+                }
+
+                @Override
+                public VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+                    return PRISM_SHAPES.get(state.get(Properties.HORIZONTAL_FACING));
+                }
+
+                @Override
+                public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+                    return PRISM_SHAPES.get(state.get(Properties.HORIZONTAL_FACING));
+                }
+
+                @Override
+                public VoxelShape getRaycastShape(BlockState state, BlockView world, BlockPos pos) {
+                    return PRISM_SHAPES.get(state.get(Properties.HORIZONTAL_FACING));
+                }
+            });
     public static final Block RITUAL_INPUT_TABLE = registerBlock("ritual_input_table",
-            new Block(FabricBlockSettings.copyOf(Blocks.STONE)));
+            new RitualInputTableBlock(FabricBlockSettings.copyOf(Blocks.STONE)));
     //以下为配置
     private static Block registerBlock(String name,Block block){
         registerBlockItem(name,block);
