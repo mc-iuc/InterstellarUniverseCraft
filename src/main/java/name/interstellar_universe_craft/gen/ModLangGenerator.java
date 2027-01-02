@@ -45,6 +45,12 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add(ModItems.MISC,"Miscellaneous");
 
         translationBuilder.add(ModItems.DUST_OF_LEAF,"Leaf Dust");
+        translationBuilder.add(ModItems.DUST_OF_POISON,"Poison Dust");
+        translationBuilder.add(ModItems.DUST_OF_ICE,"Ice Dust");
+        translationBuilder.add(ModItems.DUST_OF_RAY,"Ray Dust");
+        translationBuilder.add(ModItems.DUST_OF_ELECTRICITY,"Electricity Dust");
+        translationBuilder.add(ModItems.DUST_OF_STONE,"Stone Dust");
+        translationBuilder.add(ModItems.DUST_OF_FOREST,"Forest Dust");
 
         translationBuilder.add(ModItems.INTEGRATED_CARD_CARINA,"Integrated Card Carina");
         translationBuilder.add(ModItems.INTEGRATED_CARD_SCORPIO,"Integrated Card Scorpio");
@@ -55,6 +61,7 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.STAR_GAZING_TABLE,"Star Gazing Table");
         translationBuilder.add(ModBlocks.STAR_STORAGE_TABLE,"Star Storage Table");
         translationBuilder.add(ModBlocks.SCROLL_REPAIR_TABLE,"Scroll Repair Table");
+        translationBuilder.add(ModBlocks.INTEGRATION_FORGE_TABLE,"Integration Forge Table");
         translationBuilder.add(ModBlocks.ENERGY_PIPE,"Energy Pipe");
         translationBuilder.add(ModBlocks.RITUAL_PEDESTAL,"Ritual Pedestal");
         translationBuilder.add(ModBlocks.PRISM,"Prism");
@@ -63,6 +70,7 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add("container.interstellar-universe-craft.star_gazing_table","Star Gazing Table");
         translationBuilder.add("container.interstellar-universe-craft.star_storage_table","Star Storage Table");
         translationBuilder.add("container.interstellar-universe-craft.scroll_repair_table","Scroll Repair Table");
+        translationBuilder.add("container.interstellar-universe-craft.integration_forge_table","Integration Forge Table");
         translationBuilder.add("gui.interstellar-universe-craft.gazing.buffer","Starlight: %s / %s");
         translationBuilder.add("gui.interstellar-universe-craft.gazing.night","Collecting at night (1/s)");
         translationBuilder.add("gui.interstellar-universe-craft.gazing.day","Stopped during day");
@@ -74,6 +82,15 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add("jei.interstellar-universe-craft.category.scroll_repair","Scroll Repair Table");
         translationBuilder.add("jei.interstellar-universe-craft.scroll_repair.starlight","Requires %s Starlight");
         translationBuilder.add("jei.interstellar-universe-craft.scroll_repair.time","Time: %s seconds");
+        translationBuilder.add("jei.interstellar-universe-craft.category.integration_forge","Integration Forge Table");
+        translationBuilder.add("jei.interstellar-universe-craft.integration_forge.starlight","Requires %s Starlight");
+        translationBuilder.add("jei.interstellar-universe-craft.integration_forge.time","Time: %s seconds");
+        translationBuilder.add("jei.interstellar-universe-craft.category.manifest_star_ritual","Manifest Star Ritual");
+        translationBuilder.add("jei.interstellar-universe-craft.manifest_star_ritual.starlight","5 tables: %1$s Starlight each (%2$s total)");
+        translationBuilder.add("jei.interstellar-universe-craft.manifest_star_ritual.probability","Probabilistic output; corner dusts weight primary");
+        translationBuilder.add("jei.interstellar-universe-craft.manifest_star_ritual.note","Result: primary + 0–2 secondaries (tooltip)");
+        translationBuilder.add("jei.interstellar-universe-craft.manifest_star_ritual.catalyst","Catalyst");
+        translationBuilder.add("jei.interstellar-universe-craft.manifest_star_ritual.night","Night");
 
         translationBuilder.add(ModItems.DAZZLING_STAR,"Dazzling Star");
         translationBuilder.add(ModItems.STAR_ENERGY_JAR,"Star Energy Jar");
@@ -114,6 +131,8 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add("tooltip.interstellar-universe-craft.integrator_sulfur_bow.3b","  Opens a Metal Blasting Domain: radius %1$s blocks, lasts %2$ss");
         translationBuilder.add("tooltip.interstellar-universe-craft.integrator_sulfur_bow.3c","  Converts [Metal Blasting] into [Sulfur Metal Blasting] with Metal damage, periodically applies [Element: Metal]");
         translationBuilder.add("tooltip.interstellar-universe-craft.integrator_sulfur_bow.3d","  [Skill] has no Cd inside; %1$ss cooldown after the domain ends");
+        translationBuilder.add("tooltip.interstellar-universe-craft.integrator_sulfur_bow.manifest_primary","Manifest Star Primary: %s");
+        translationBuilder.add("tooltip.interstellar-universe-craft.integrator_sulfur_bow.manifest_secondary","Manifest Star Secondary: -%s");
         translationBuilder.add("enchantment.interstellar-universe-craft.star_reform_beam_convergence","Star Reform: Beam Convergence");
         translationBuilder.add("enchantment.interstellar-universe-craft.star_radiance_time_reduction","Star Radiance: Time Reduction");
         translationBuilder.add("enchantment.interstellar-universe-craft.star_radiance_all_damage","Star Radiance: Tempering");
@@ -168,6 +187,12 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add(ModItems.INTEGRATOR_SULFUR_BOW,"Integrator: Sulfur Curved Bow");
         translationBuilder.add(ModItems.SULFUR_BOW_BLUEPRINT,"Sulfur Bow Blueprint");
         translationBuilder.add(ModItems.DAMAGED_SULFUR_BOW_BLUEPRINT,"Damaged Sulfur Bow Blueprint");
+        translationBuilder.add(ModItems.REPAIR_CLOTH,"Repair Cloth");
+        translationBuilder.add(ModItems.REPAIR_GLUE,"Repair Glue");
+        translationBuilder.add(ModItems.REPAIR_WAX,"Repair Wax");
+        translationBuilder.add("tooltip.interstellar-universe-craft.repair_material.cloth","Repair Cloth: %s");
+        translationBuilder.add("tooltip.interstellar-universe-craft.repair_material.glue","Repair Glue: %s");
+        translationBuilder.add("tooltip.interstellar-universe-craft.repair_material.wax","Repair Wax: %s");
         translationBuilder.add(ModItems.MANIFEST_STAR_POISON,"Manifest Star: Poison");
         translationBuilder.add(ModItems.MANIFEST_STAR_ICE,"Manifest Star: Ice");
         translationBuilder.add(ModItems.MANIFEST_STAR_RAY,"Manifest Star: Ray");
@@ -179,12 +204,17 @@ public class ModLangGenerator extends FabricLanguageProvider {
         translationBuilder.add(ModItems.MANIFEST_STAR_CARRIER,"Manifest Star Carrier");
         translationBuilder.add(ModItems.STARCLUSTER_STONE,"Starcluster Stone");
         translationBuilder.add(ModItems.EARTH_PHASE_DUST_CRYSTAL,"Earth-Phase Dust Crystal");
+        translationBuilder.add(ModItems.WATER_PHASE_DUST_CRYSTAL,"Water-Phase Dust Crystal");
+        translationBuilder.add(ModItems.FIRE_PHASE_DUST_CRYSTAL,"Fire-Phase Dust Crystal");
+        translationBuilder.add(ModItems.WOOD_PHASE_DUST_CRYSTAL,"Wood-Phase Dust Crystal");
         translationBuilder.add(ModItems.METAL_COIN,"Metal Coin");
         translationBuilder.add(ModItems.ELASTIC_ALLOY,"Elastic Alloy");
+        translationBuilder.add(ModItems.TUNGSTEN_DENSE_ALLOY,"Tungsten Dense Alloy");
         translationBuilder.add(ModItems.SPRING,"Spring");
-        translationBuilder.add(ModItems.METAL_DUST,"Metal Dust");
+        translationBuilder.add(ModItems.DUST_OF_METAL,"Metal Dust");
         translationBuilder.add(ModItems.ENERGY_CORE_MODULE,"Energy Convergence Core Module");
         translationBuilder.add(ModItems.ENERGY_STORAGE_BATTERY,"Energy Storage Battery");
+        translationBuilder.add(ModItems.ENERGY_GATHERING_CORE,"Energy Gathering Core");
         translationBuilder.add(ModItems.SULFUR_METAL_CROWN,"Sulfur Metal Crown");
         translationBuilder.add("item.interstellar-universe-craft.sulfur_metal_crown.damaged","Damaged Sulfur Metal Crown");
         translationBuilder.add("item.interstellar-universe-craft.sulfur_metal_crown.normal","Sulfur Metal Crown");

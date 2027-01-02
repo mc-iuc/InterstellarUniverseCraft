@@ -23,6 +23,11 @@ public class ModScreenHandlers {
             new Identifier(InterstellarUniverseCraft.MOD_ID, "scroll_repair_table"),
             new ExtendedScreenHandlerType<>(ScrollRepairTableScreenHandler::new));
 
+    public static final ScreenHandlerType<IntegrationForgeTableScreenHandler> INTEGRATION_FORGE_TABLE = Registry.register(
+            Registries.SCREEN_HANDLER,
+            new Identifier(InterstellarUniverseCraft.MOD_ID, "integration_forge_table"),
+            new ExtendedScreenHandlerType<>(IntegrationForgeTableScreenHandler::new));
+
     public static void registerScreenHandlers() {
         InterstellarUniverseCraft.LOGGER.info("Registering screen handlers for " + InterstellarUniverseCraft.MOD_ID);
     }

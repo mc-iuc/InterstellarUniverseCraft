@@ -1,14 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "ALA"
+    "A",
+    "P",
+    "A"
   ],
   "key": {
     "A": {
-      "item": "interstellar-universe-craft:aluminium_ingot"
+      "item": "interstellar-universe-craft:tungsten_dense_alloy"
     },
-    "L": {
-      "item": "interstellar-universe-craft:metal_dust"
+    "P": {
+      "item": "interstellar-universe-craft:prism"
     }
   },
   "result": {

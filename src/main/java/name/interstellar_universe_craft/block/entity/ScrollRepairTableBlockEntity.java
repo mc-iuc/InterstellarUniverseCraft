@@ -1,5 +1,6 @@
 package name.interstellar_universe_craft.block.entity;
 
+import name.interstellar_universe_craft.item.DamagedSulfurBowBlueprintItem;
 import name.interstellar_universe_craft.item.ModItems;
 import name.interstellar_universe_craft.screen.ScrollRepairTableScreenHandler;
 import name.interstellar_universe_craft.starlight.StarlightNetwork;
@@ -23,10 +24,12 @@ import net.minecraft.world.World;
 
 /**
  * 卷轴修补台方块实体：把「残缺的锍曲弓之方」修补为「锍曲弓之方」。
- * - 中心输入槽 0（3×3 星阵中心）：仅接受残缺的锍曲弓之方；外围输入槽 1–8：接受材料另定（暂接受任意物品，不参与修补逻辑）
+ * - 中心输入槽 0（3×3 星阵中心）：仅接受残缺的锍曲弓之方
+ * - 外围输入槽 1–8：仅接受修理用布 / 修理用胶 / 修理用蜡，可乱序放入；
+ *   数量凑齐中心残卷 NBT 记录的修补材料需求即开始修补，多余材料留在槽里，修补完成时按所需数量扣除
  * - 输出槽 9：只能取出
  * - 修补耗时 200 刻（10 秒），每刻从连通的储星台（或直连的观星台）实时扣除 1 星辉（合计 200 星辉）
- * - 没有星辉供应或未连接时进度每秒回退 1，界面显示「星辉不足」；输出槽已满时暂停
+ * - 没有星辉供应或未连接时进度每秒回退 1；材料不足或输出槽已满时暂停（进度保留）
  */
 public class ScrollRepairTableBlockEntity extends BlockEntity implements Inventory, ExtendedScreenHandlerFactory {
     public static final int INPUT_SLOT = 0;
@@ -75,19 +78,24 @@ public class ScrollRepairTableBlockEntity extends BlockEntity implements Invento
         boolean hasInput = input.isOf(ModItems.DAMAGED_SULFUR_BOW_BLUEPRINT);
         boolean outputFits = output.isEmpty()
                 || (output.isOf(ModItems.SULFUR_BOW_BLUEPRINT) && output.getCount() < output.getMaxCount());
+        int[] required = hasInput ? DamagedSulfurBowBlueprintItem.getRepairMaterials(input) : new int[3];
+        boolean hasMaterials = hasInput && hasRequiredMaterials(required);
         int newStatus = STATUS_IDLE;
         if (hasInput && outputFits) {
             if (progress >= StarlightNetwork.REPAIR_TOTAL_TICKS) {
-                input.decrement(1);
-                if (output.isEmpty()) {
-                    items.set(OUTPUT_SLOT, new ItemStack(ModItems.SULFUR_BOW_BLUEPRINT));
-                } else {
-                    output.increment(1);
+                if (hasMaterials) {
+                    consumeRequiredMaterials(required);
+                    input.decrement(1);
+                    if (output.isEmpty()) {
+                        items.set(OUTPUT_SLOT, new ItemStack(ModItems.SULFUR_BOW_BLUEPRINT));
+                    } else {
+                        output.increment(1);
+                    }
+                    progress = 0;
+                    markDirty();
+                    newStatus = STATUS_WORKING;
                 }
-                progress = 0;
-                markDirty();
-                newStatus = STATUS_WORKING;
-            } else {
+            } else if (hasMaterials) {
                 int drawn = drawEnergy(world, pos, StarlightNetwork.REPAIR_ENERGY_PER_TICK);
                 if (drawn >= StarlightNetwork.REPAIR_ENERGY_PER_TICK) {
                     progress++;
@@ -114,6 +122,55 @@ public class ScrollRepairTableBlockEntity extends BlockEntity implements Invento
             properties.set(1, newStatus);
         }
         status = newStatus;
+    }
+
+    /** 修补材料类型下标：0 布、1 胶、2 蜡；非修补材料返回 -1 */
+    private static int materialType(ItemStack stack) {
+        if (stack.isOf(ModItems.REPAIR_CLOTH)) return 0;
+        if (stack.isOf(ModItems.REPAIR_GLUE)) return 1;
+        if (stack.isOf(ModItems.REPAIR_WAX)) return 2;
+        return -1;
+    }
+
+    private static boolean isRepairMaterial(ItemStack stack) {
+        return materialType(stack) >= 0;
+    }
+
+    /** 统计外围 8 槽中三种修补材料的现有数量 */
+    private int[] countOuterMaterials() {
+        int[] counts = new int[3];
+        for (int slot = OUTER_SLOT_FIRST; slot <= OUTER_SLOT_LAST; slot++) {
+            ItemStack stack = items.get(slot);
+            int type = materialType(stack);
+            if (type >= 0) {
+                counts[type] += stack.getCount();
+            }
+        }
+        return counts;
+    }
+
+    /** 外围 8 槽中的材料数量是否满足中心残卷的需求（需求全 0 视为已满足） */
+    private boolean hasRequiredMaterials(int[] required) {
+        int[] have = countOuterMaterials();
+        return have[0] >= required[0] && have[1] >= required[1] && have[2] >= required[2];
+    }
+
+    /** 修补完成时按所需数量从外围 8 槽扣除材料，多余材料保留 */
+    private void consumeRequiredMaterials(int[] required) {
+        int[] need = required.clone();
+        for (int slot = OUTER_SLOT_FIRST; slot <= OUTER_SLOT_LAST; slot++) {
+            if (need[0] <= 0 && need[1] <= 0 && need[2] <= 0) break;
+            ItemStack stack = items.get(slot);
+            int type = materialType(stack);
+            if (type < 0 || need[type] <= 0) continue;
+            int take = Math.min(need[type], stack.getCount());
+            stack.decrement(take);
+            need[type] -= take;
+            if (stack.isEmpty()) {
+                items.set(slot, ItemStack.EMPTY);
+            }
+        }
+        markDirty();
     }
 
     private int drawEnergy(World world, BlockPos pos, int amount) {
@@ -151,6 +208,12 @@ public class ScrollRepairTableBlockEntity extends BlockEntity implements Invento
     @Override
     public int size() {
         return INVENTORY_SIZE;
+    }
+
+    /** 卷轴修补台每格只允许放 1 个物品（不堆叠） */
+    @Override
+    public int getMaxCountPerStack() {
+        return 1;
     }
 
     @Override
@@ -201,8 +264,8 @@ public class ScrollRepairTableBlockEntity extends BlockEntity implements Invento
             return stack.isOf(ModItems.DAMAGED_SULFUR_BOW_BLUEPRINT);
         }
         if (slot >= OUTER_SLOT_FIRST && slot <= OUTER_SLOT_LAST) {
-            // 外围 8 格输入槽：接受材料另定，暂接受任意物品
-            return true;
+            // 外围 8 槽：仅接受修理用布 / 修理用胶 / 修理用蜡
+            return isRepairMaterial(stack);
         }
         return false;
     }

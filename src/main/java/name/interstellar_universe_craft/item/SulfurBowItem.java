@@ -2,6 +2,7 @@ package name.interstellar_universe_craft.item;
 
 import name.interstellar_universe_craft.enchantment.ModEnchantments;
 import name.interstellar_universe_craft.enchantment.StarRadianceEnchantments;
+import name.interstellar_universe_craft.element.ElementType;
 import name.interstellar_universe_craft.energy.StarEnergy;
 import name.interstellar_universe_craft.entity.SulfurArrowEntity;
 import name.interstellar_universe_craft.integration.ultimate.SulfurBowUltimate;
@@ -164,6 +165,7 @@ public class SulfurBowItem extends BowItem {
             tooltip.add(Text.translatable("tooltip.interstellar-universe-craft.integrator_sulfur_bow.simple.3"));
             tooltip.add(Text.translatable("tooltip.interstellar-universe-craft.integrator_sulfur_bow.hint")
                     .formatted(net.minecraft.util.Formatting.GRAY));
+            appendManifestTooltip(stack, tooltip);
             return;
         }
 
@@ -193,6 +195,19 @@ public class SulfurBowItem extends BowItem {
         tooltip.add(Text.translatable("tooltip.interstellar-universe-craft.integrator_sulfur_bow.3c"));
         tooltip.add(Text.translatable("tooltip.interstellar-universe-craft.integrator_sulfur_bow.3d",
                 seconds(cdAfterDomain)));
+        appendManifestTooltip(stack, tooltip);
+    }
+
+    /** 集成锻造台产出的成品备注显星体属性：主属性 + 0–2 行副属性 */
+    private static void appendManifestTooltip(ItemStack stack, java.util.List<Text> tooltip) {
+        ElementType primary = IntegratorManifestData.getPrimary(stack);
+        if (primary == null) return;
+        tooltip.add(Text.translatable("tooltip.interstellar-universe-craft.integrator_sulfur_bow.manifest_primary",
+                primary.getDisplayName()).formatted(net.minecraft.util.Formatting.GRAY));
+        for (ElementType secondary : IntegratorManifestData.getSecondaries(stack)) {
+            tooltip.add(Text.translatable("tooltip.interstellar-universe-craft.integrator_sulfur_bow.manifest_secondary",
+                    secondary.getDisplayName()).formatted(net.minecraft.util.Formatting.GRAY));
+        }
     }
 
     /** 刻 → 秒（整数秒不带小数，否则保留必要小数） */

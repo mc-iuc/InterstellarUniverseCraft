@@ -40,12 +40,19 @@ public class ScrollRepairTableScreenHandler extends ScreenHandler {
                 return stack.isOf(ModItems.DAMAGED_SULFUR_BOW_BLUEPRINT);
             }
         });
-        // 外围 8 个输入槽：接受材料另定，暂接受任意物品
+        // 外围 8 个输入槽：仅接受修理用布 / 修理用胶 / 修理用蜡（可乱序放置）
         for (int i = 0; i < OUTER_SLOT_OFFSETS.length; i++) {
             int slotIndex = ScrollRepairTableBlockEntity.OUTER_SLOT_FIRST + i;
             int x = 50 + OUTER_SLOT_OFFSETS[i][0];
             int y = 57 + OUTER_SLOT_OFFSETS[i][1];
-            this.addSlot(new Slot(this.inventory, slotIndex, x, y));
+            this.addSlot(new Slot(this.inventory, slotIndex, x, y) {
+                @Override
+                public boolean canInsert(ItemStack stack) {
+                    return stack.isOf(ModItems.REPAIR_CLOTH)
+                            || stack.isOf(ModItems.REPAIR_GLUE)
+                            || stack.isOf(ModItems.REPAIR_WAX);
+                }
+            });
         }
         // 输出槽（箭头右侧）：只能取出
         this.addSlot(new Slot(this.inventory, ScrollRepairTableBlockEntity.OUTPUT_SLOT, 138, 57) {

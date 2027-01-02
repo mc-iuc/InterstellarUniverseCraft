@@ -15,7 +15,8 @@
       "ClientPlayerEntityMixin",
       "StatusEffectNameMixin",
       "DrawContextCooldownMixin",
-      "SulfurBowCrosshairMixin"
+      "SulfurBowCrosshairMixin",
+      "HideGeckoLibExamplesMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

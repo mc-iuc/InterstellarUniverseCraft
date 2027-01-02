@@ -54,6 +54,9 @@ public class ModBlocks {
     //卷轴修补台与能量管道
     public static final Block SCROLL_REPAIR_TABLE = registerBlock("scroll_repair_table",
             new ScrollRepairTableBlock(FabricBlockSettings.copyOf(Blocks.STONE).sounds(BlockSoundGroup.WOOD).strength(3.5f)));
+    //集成锻造台（独立 GUI，右键打开）
+    public static final Block INTEGRATION_FORGE_TABLE = registerBlock("integration_forge_table",
+            new IntegrationForgeTableBlock(FabricBlockSettings.copyOf(Blocks.STONE).sounds(BlockSoundGroup.METAL).strength(3.5f)));
     public static final Block ENERGY_PIPE = registerBlock("energy_pipe",
             new EnergyPipeBlock(FabricBlockSettings.copyOf(Blocks.IRON_BLOCK).sounds(BlockSoundGroup.METAL).strength(2.0f)));
     //仪式方块（普通 Block，无交互 / 无 GUI / 无多方块逻辑）

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "interstellar-universe-craft:block/prism"
+    },
+    "facing=east": {
+      "model": "interstellar-universe-craft:block/prism",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "interstellar-universe-craft:block/prism",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "interstellar-universe-craft:block/prism",
+      "y": 270
+    }
+  }
+}

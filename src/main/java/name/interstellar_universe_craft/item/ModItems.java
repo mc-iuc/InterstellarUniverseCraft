@@ -62,6 +62,24 @@ public class ModItems {
     // 叶之粉尘
     public static final Item DUST_OF_LEAF = registerItem("dust_of_leaf",
             new Item(new FabricItemSettings().maxCount(16)));
+    // 毒之粉尘
+    public static final Item DUST_OF_POISON = registerItem("dust_of_poison",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 冰之粉尘
+    public static final Item DUST_OF_ICE = registerItem("dust_of_ice",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 光之粉尘
+    public static final Item DUST_OF_RAY = registerItem("dust_of_ray",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 电之粉尘
+    public static final Item DUST_OF_ELECTRICITY = registerItem("dust_of_electricity",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 石之粉尘
+    public static final Item DUST_OF_STONE = registerItem("dust_of_stone",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 林之粉尘
+    public static final Item DUST_OF_FOREST = registerItem("dust_of_forest",
+            new Item(new FabricItemSettings().maxCount(16)));
 
     //货币
     // 玄星
@@ -76,19 +94,19 @@ public class ModItems {
     //集成卡（IntegrationCardItem：可装备到集成卡槽，死亡保留）
     // 集成卡-双子
     public static final Item INTEGRATED_CARD_GEMINI = registerItem("integrated_card_gemini",
-            new IntegrationCardItem(new FabricItemSettings()));
+            new IntegrationCardItem(new FabricItemSettings().maxCount(1)));
     // 集成卡-天蝎
     public static final Item INTEGRATED_CARD_SCORPIO = registerItem("integrated_card_scorpio",
-            new IntegrationCardItem(new FabricItemSettings()));
+            new IntegrationCardItem(new FabricItemSettings().maxCount(1)));
     // 集成卡-船底
     public static final Item INTEGRATED_CARD_SERPENT = registerItem("integrated_card_serpent",
-            new IntegrationCardItem(new FabricItemSettings()));
+            new IntegrationCardItem(new FabricItemSettings().maxCount(1)));
     // 集成卡-巨蛇
     public static final Item INTEGRATED_CARD_CARINA = registerItem("integrated_card_carina",
-            new IntegrationCardItem(new FabricItemSettings()));
+            new IntegrationCardItem(new FabricItemSettings().maxCount(1)));
     // 集成卡-南冕
     public static final Item INTEGRATED_CARD_CORONA_AUSTRALIS = registerItem("integrated_card_corona_australis",
-            new IntegrationCardItem(new FabricItemSettings()));
+            new IntegrationCardItem(new FabricItemSettings().maxCount(1)));
 
     //集成器
     // 勾刀刃-鲸落
@@ -98,13 +116,13 @@ public class ModItems {
     //锍镀匿葬
     // 集成器：锍曲弓（BowItem 变种，星能驱动）
     public static final Item INTEGRATOR_SULFUR_BOW = registerItem("integrator_sulfur_bow",
-            new SulfurBowItem(new FabricItemSettings().maxDamage(0)));
+            new SulfurBowItem(new FabricItemSettings().maxDamage(0).maxCount(1)));
     // 锍曲弓之方
     public static final Item SULFUR_BOW_BLUEPRINT = registerItem("sulfur_bow_blueprint",
-            new Item(new FabricItemSettings()));
+            new Item(new FabricItemSettings().maxCount(1)));
     // 残缺的锍曲弓之方
     public static final Item DAMAGED_SULFUR_BOW_BLUEPRINT = registerItem("damaged_sulfur_bow_blueprint",
-            new Item(new FabricItemSettings()));
+            new DamagedSulfurBowBlueprintItem(new FabricItemSettings().maxCount(1)));
     // 显星体-属性（8 种，对应 8 个细分元素）
     public static final Item MANIFEST_STAR_POISON = registerItem("manifest_star_poison",
             new ManifestStarItem(new FabricItemSettings()));
@@ -131,25 +149,49 @@ public class ModItems {
             new Item(new FabricItemSettings()));
     // 土相粉晶
     public static final Item EARTH_PHASE_DUST_CRYSTAL = registerItem("earth_phase_dust_crystal",
-            new Item(new FabricItemSettings()));
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 水相粉晶
+    public static final Item WATER_PHASE_DUST_CRYSTAL = registerItem("water_phase_dust_crystal",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 火相粉晶
+    public static final Item FIRE_PHASE_DUST_CRYSTAL = registerItem("fire_phase_dust_crystal",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 木相粉晶
+    public static final Item WOOD_PHASE_DUST_CRYSTAL = registerItem("wood_phase_dust_crystal",
+            new Item(new FabricItemSettings().maxCount(16)));
     // 金枚
     public static final Item METAL_COIN = registerItem("metal_coin",
             new Item(new FabricItemSettings()));
     // 弹性合金
     public static final Item ELASTIC_ALLOY = registerItem("elastic_alloy",
             new Item(new FabricItemSettings()));
+    // 钨基致密合金
+    public static final Item TUNGSTEN_DENSE_ALLOY = registerItem("tungsten_dense_alloy",
+            new Item(new FabricItemSettings()));
     // 弹簧
     public static final Item SPRING = registerItem("spring",
             new Item(new FabricItemSettings()));
-    // 金之粉尘
-    public static final Item METAL_DUST = registerItem("metal_dust",
-            new Item(new FabricItemSettings()));
+    // 金之粉尘（统一命名为 dust_of_metal）
+    public static final Item DUST_OF_METAL = registerItem("dust_of_metal",
+            new Item(new FabricItemSettings().maxCount(16)));
     // 汇能核心模块
     public static final Item ENERGY_CORE_MODULE = registerItem("energy_core_module",
             new Item(new FabricItemSettings()));
     // 储能电池
     public static final Item ENERGY_STORAGE_BATTERY = registerItem("energy_storage_battery",
             new Item(new FabricItemSettings()));
+    // 聚能核心
+    public static final Item ENERGY_GATHERING_CORE = registerItem("energy_gathering_core",
+            new Item(new FabricItemSettings().maxCount(1)));
+    // 修理用布（残缺的锍曲弓之方携带的修补材料）
+    public static final Item REPAIR_CLOTH = registerItem("repair_cloth",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 修理用胶
+    public static final Item REPAIR_GLUE = registerItem("repair_glue",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // 修理用蜡
+    public static final Item REPAIR_WAX = registerItem("repair_wax",
+            new Item(new FabricItemSettings().maxCount(16)));
     // 锍金之冕（TrinketItem：可装备到冠冕槽；不可合成，产出方式待定，后续由自设计遗迹产出）
     public static final Item SULFUR_METAL_CROWN = registerItem("sulfur_metal_crown",
             new SulfurMetalCrownItem(new FabricItemSettings().maxCount(1)));
@@ -158,25 +200,25 @@ public class ModItems {
             new Item(new FabricItemSettings()));
     // 强能药剂·兴奋型（A/B/C：I/II/III 级 [能量恢复效率暴增]，6 秒）
     public static final Item POTENT_ENERGY_POTION_EXCITATION_A = registerItem("potent_energy_potion_excitation_a",
-            new EnergyPotionItem(new FabricItemSettings(), ModEffects.ENERGY_REGEN_SURGE, 0, 120));
+            new EnergyPotionItem(new FabricItemSettings().maxCount(1), ModEffects.ENERGY_REGEN_SURGE, 0, 120));
     public static final Item POTENT_ENERGY_POTION_EXCITATION_B = registerItem("potent_energy_potion_excitation_b",
-            new EnergyPotionItem(new FabricItemSettings(), ModEffects.ENERGY_REGEN_SURGE, 1, 120));
+            new EnergyPotionItem(new FabricItemSettings().maxCount(1), ModEffects.ENERGY_REGEN_SURGE, 1, 120));
     public static final Item POTENT_ENERGY_POTION_EXCITATION_C = registerItem("potent_energy_potion_excitation_c",
-            new EnergyPotionItem(new FabricItemSettings(), ModEffects.ENERGY_REGEN_SURGE, 2, 120));
+            new EnergyPotionItem(new FabricItemSettings().maxCount(1), ModEffects.ENERGY_REGEN_SURGE, 2, 120));
     // 强能药剂·突破型（A/B/C：I/II/III 级 [能量恢复上限突破]，60 秒）
     public static final Item POTENT_ENERGY_POTION_BREAKTHROUGH_A = registerItem("potent_energy_potion_breakthrough_a",
-            new EnergyPotionItem(new FabricItemSettings(), ModEffects.ENERGY_CAP_BREAKTHROUGH, 0, 1200));
+            new EnergyPotionItem(new FabricItemSettings().maxCount(1), ModEffects.ENERGY_CAP_BREAKTHROUGH, 0, 1200));
     public static final Item POTENT_ENERGY_POTION_BREAKTHROUGH_B = registerItem("potent_energy_potion_breakthrough_b",
-            new EnergyPotionItem(new FabricItemSettings(), ModEffects.ENERGY_CAP_BREAKTHROUGH, 1, 1200));
+            new EnergyPotionItem(new FabricItemSettings().maxCount(1), ModEffects.ENERGY_CAP_BREAKTHROUGH, 1, 1200));
     public static final Item POTENT_ENERGY_POTION_BREAKTHROUGH_C = registerItem("potent_energy_potion_breakthrough_c",
-            new EnergyPotionItem(new FabricItemSettings(), ModEffects.ENERGY_CAP_BREAKTHROUGH, 2, 1200));
+            new EnergyPotionItem(new FabricItemSettings().maxCount(1), ModEffects.ENERGY_CAP_BREAKTHROUGH, 2, 1200));
     // 强能药剂·持续型（A/B/C：I/II/III 级 [能量恢复持续提升]，30/60/120 秒）
     public static final Item POTENT_ENERGY_POTION_SUSTAINED_A = registerItem("potent_energy_potion_sustained_a",
-            new EnergyPotionItem(new FabricItemSettings(), ModEffects.ENERGY_REGEN_SUSTAINED, 0, 600));
+            new EnergyPotionItem(new FabricItemSettings().maxCount(1), ModEffects.ENERGY_REGEN_SUSTAINED, 0, 600));
     public static final Item POTENT_ENERGY_POTION_SUSTAINED_B = registerItem("potent_energy_potion_sustained_b",
-            new EnergyPotionItem(new FabricItemSettings(), ModEffects.ENERGY_REGEN_SUSTAINED, 1, 1200));
+            new EnergyPotionItem(new FabricItemSettings().maxCount(1), ModEffects.ENERGY_REGEN_SUSTAINED, 1, 1200));
     public static final Item POTENT_ENERGY_POTION_SUSTAINED_C = registerItem("potent_energy_potion_sustained_c",
-            new EnergyPotionItem(new FabricItemSettings(), ModEffects.ENERGY_REGEN_SUSTAINED, 2, 2400));
+            new EnergyPotionItem(new FabricItemSettings().maxCount(1), ModEffects.ENERGY_REGEN_SUSTAINED, 2, 2400));
     // 锍金之星
     public static final Item SULFUR_METAL_STAR = registerItem("sulfur_metal_star",
             new Item(new FabricItemSettings()));

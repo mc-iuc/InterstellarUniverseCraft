@@ -74,7 +74,7 @@ public class EnergyPipeBlock extends Block {
     private static BlockState updateConnections(BlockState state, BlockView world, BlockPos pos) {
         BlockState result = state;
         for (Direction direction : Direction.values()) {
-            boolean connected = StarlightNetwork.isNode(world.getBlockState(pos.offset(direction)));
+            boolean connected = StarlightNetwork.isPipeConnectable(world.getBlockState(pos.offset(direction)));
             result = result.with(DIRECTION_PROPERTIES.get(direction), connected);
         }
         return result;

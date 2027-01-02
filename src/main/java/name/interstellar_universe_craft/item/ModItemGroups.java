@@ -41,24 +41,20 @@ public class ModItemGroups {
                         entries.add(ModBlocks.ALUMINIUM_ORE);
                         entries.add(ModBlocks.DEEPSLATE_ALUMINIUM_ORE);
 
-                        entries.add(ModItems.NIOBIUM_INGOT);
-                        entries.add(ModItems.NIOBIUM_NUGGET);
-                        entries.add(ModItems.RAW_NIOBIUM);
-
-                        entries.add(ModItems.RAW_SILICON);
-                        entries.add(ModItems.CARBON_SILICON_MIXTURE);
+                        // 铌、硅与碳硅混合物暂不在物品栏显示（仍注册，贴图/模型保留）
+                        // entries.add(ModItems.NIOBIUM_INGOT);
+                        // entries.add(ModItems.NIOBIUM_NUGGET);
+                        // entries.add(ModItems.RAW_NIOBIUM);
+                        // entries.add(ModItems.RAW_SILICON);
+                        // entries.add(ModItems.CARBON_SILICON_MIXTURE);
                     }).build());
     public static final ItemGroup INTEGRATION = Registry.register(Registries.ITEM_GROUP,
             new Identifier(InterstellarUniverseCraft.MOD_ID,"integration"),
             FabricItemGroup.builder().displayName(Text.translatable(GROUPS_TAB_INTEGRATION))
                     .icon(()-> new ItemStack(ModItems.INTEGRATION))
                     .entries((displayContext, entries) -> {
-                        entries.add(ModItems.INTEGRATED_CARD_CARINA);
-                        entries.add(ModItems.INTEGRATED_CARD_GEMINI);
-                        entries.add(ModItems.INTEGRATED_CARD_SERPENT);
-                        entries.add(ModItems.INTEGRATED_CARD_SCORPIO);
+                        // 四张未完成集成卡（双子 / 天蝎 / 船底 / 巨蛇）与勾刀刃暂不在物品栏显示
                         entries.add(ModItems.INTEGRATED_CARD_CORONA_AUSTRALIS);
-                        entries.add(ModItems.HOOK_BLADE_WHALE_LANDING);
 
                         //锍镀匿葬
                         entries.add(ModItems.INTEGRATOR_SULFUR_BOW);
@@ -92,16 +88,22 @@ public class ModItemGroups {
                     .entries((displayContext, entries) -> {
                         // 元素相关 / 货币 / 星能
                         entries.add(ModItems.DUST_OF_LEAF);
+                        entries.add(ModItems.DUST_OF_POISON);
+                        entries.add(ModItems.DUST_OF_ICE);
+                        entries.add(ModItems.DUST_OF_RAY);
+                        entries.add(ModItems.DUST_OF_ELECTRICITY);
+                        entries.add(ModItems.DUST_OF_STONE);
+                        entries.add(ModItems.DUST_OF_FOREST);
                         entries.add(ModItems.DAZZLING_STAR);
                         entries.add(ModItems.STAR_ENERGY_JAR);
 
                         // 元素应用
                         entries.add(ModItems.LAMP_BULB);
                         entries.add(ModItems.MINERAL_DETECTOR);
-                        entries.add(ModBlocks.LAMP);
                         entries.add(ModBlocks.STAR_GAZING_TABLE);
                         entries.add(ModBlocks.STAR_STORAGE_TABLE);
                         entries.add(ModBlocks.SCROLL_REPAIR_TABLE);
+                        entries.add(ModBlocks.INTEGRATION_FORGE_TABLE);
                         entries.add(ModBlocks.ENERGY_PIPE);
                         entries.add(ModBlocks.RITUAL_PEDESTAL);
                         entries.add(ModBlocks.PRISM);
@@ -110,6 +112,9 @@ public class ModItemGroups {
                         //锍镀匿葬
                         entries.add(ModItems.SULFUR_BOW_BLUEPRINT);
                         entries.add(ModItems.DAMAGED_SULFUR_BOW_BLUEPRINT);
+                        entries.add(ModItems.REPAIR_CLOTH);
+                        entries.add(ModItems.REPAIR_GLUE);
+                        entries.add(ModItems.REPAIR_WAX);
                         entries.add(ModItems.MANIFEST_STAR_POISON);
                         entries.add(ModItems.MANIFEST_STAR_ICE);
                         entries.add(ModItems.MANIFEST_STAR_RAY);
@@ -121,12 +126,17 @@ public class ModItemGroups {
                         entries.add(ModItems.MANIFEST_STAR_CARRIER);
                         entries.add(ModItems.STARCLUSTER_STONE);
                         entries.add(ModItems.EARTH_PHASE_DUST_CRYSTAL);
+                        entries.add(ModItems.WATER_PHASE_DUST_CRYSTAL);
+                        entries.add(ModItems.FIRE_PHASE_DUST_CRYSTAL);
+                        entries.add(ModItems.WOOD_PHASE_DUST_CRYSTAL);
                         entries.add(ModItems.METAL_COIN);
                         entries.add(ModItems.ELASTIC_ALLOY);
+                        entries.add(ModItems.TUNGSTEN_DENSE_ALLOY);
                         entries.add(ModItems.SPRING);
-                        entries.add(ModItems.METAL_DUST);
+                        entries.add(ModItems.DUST_OF_METAL);
                         entries.add(ModItems.ENERGY_CORE_MODULE);
                         entries.add(ModItems.ENERGY_STORAGE_BATTERY);
+                        entries.add(ModItems.ENERGY_GATHERING_CORE);
                         // 锍金之冕：残缺 / 普通 / 传奇三种品质（创造模式直接展示）
                         for (SulfurMetalCrownItem.Quality quality : SulfurMetalCrownItem.Quality.values()) {
                             entries.add(SulfurMetalCrownItem.createStack(quality,

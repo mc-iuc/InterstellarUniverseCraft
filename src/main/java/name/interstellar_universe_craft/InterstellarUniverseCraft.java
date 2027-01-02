@@ -14,6 +14,7 @@ import name.interstellar_universe_craft.item.ModItems;
 import name.interstellar_universe_craft.particle.ModParticles;
 import name.interstellar_universe_craft.screen.ModScreenHandlers;
 import name.interstellar_universe_craft.villager.ModVillagers;
+import name.interstellar_universe_craft.worldgen.ModWorldGen;
 import net.fabricmc.api.ModInitializer;
 
 import org.slf4j.Logger;
@@ -40,6 +41,7 @@ public class InterstellarUniverseCraft implements ModInitializer {
 		ModScreenHandlers.registerScreenHandlers();
 		ModVillagers.registerVillagers();
 		ModVillagers.registerTrades();
+		ModWorldGen.registerWorldGen();
 		ModEffects.registerEffects();
 		ModEnchantments.registerEnchantments();
 		ModParticles.registerParticles();

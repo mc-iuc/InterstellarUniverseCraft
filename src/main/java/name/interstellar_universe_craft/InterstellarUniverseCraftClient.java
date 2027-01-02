@@ -2,6 +2,7 @@ package name.interstellar_universe_craft;
 
 import name.interstellar_universe_craft.block.ModBlocks;
 import name.interstellar_universe_craft.client.ElementPanelHud;
+import name.interstellar_universe_craft.client.screen.IntegrationForgeTableScreen;
 import name.interstellar_universe_craft.client.screen.ScrollRepairTableScreen;
 import name.interstellar_universe_craft.client.screen.StarGazingTableScreen;
 import name.interstellar_universe_craft.client.screen.StarStorageTableScreen;
@@ -111,6 +112,8 @@ public class InterstellarUniverseCraftClient implements ClientModInitializer {
         ScreenRegistry.register(ModScreenHandlers.STAR_GAZING_TABLE, StarGazingTableScreen::new);
         ScreenRegistry.register(ModScreenHandlers.STAR_STORAGE_TABLE, StarStorageTableScreen::new);
         ScreenRegistry.register(ModScreenHandlers.SCROLL_REPAIR_TABLE, ScrollRepairTableScreen::new);
+        // 集成锻造台独立 GUI
+        ScreenRegistry.register(ModScreenHandlers.INTEGRATION_FORGE_TABLE, IntegrationForgeTableScreen::new);
 
         // 观星台夜间星辉粒子 / 白天发散粒子 / 储星台环绕橙色粒子
         ParticleFactoryRegistry.getInstance().register(ModParticles.STAR_GAZING_STARLIGHT, StarGazingStarlightParticle.Factory::new);

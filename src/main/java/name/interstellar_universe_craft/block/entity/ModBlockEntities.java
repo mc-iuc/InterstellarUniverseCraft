@@ -29,6 +29,11 @@ public class ModBlockEntities {
             new Identifier(InterstellarUniverseCraft.MOD_ID, "ritual_input_table"),
             FabricBlockEntityTypeBuilder.create(RitualInputTableBlockEntity::new, ModBlocks.RITUAL_INPUT_TABLE).build());
 
+    public static final BlockEntityType<IntegrationForgeTableBlockEntity> INTEGRATION_FORGE_TABLE = Registry.register(
+            Registries.BLOCK_ENTITY_TYPE,
+            new Identifier(InterstellarUniverseCraft.MOD_ID, "integration_forge_table"),
+            FabricBlockEntityTypeBuilder.create(IntegrationForgeTableBlockEntity::new, ModBlocks.INTEGRATION_FORGE_TABLE).build());
+
     public static void registerBlockEntities() {
         InterstellarUniverseCraft.LOGGER.info("Registering block entities for " + InterstellarUniverseCraft.MOD_ID);
     }
